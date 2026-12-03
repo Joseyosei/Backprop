@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Backprop — verified AI, ML and data science courses</title>
-<meta name="description" content="A hand-checked map of AI, machine learning and data science courses from 28 providers, plus 22 university programmes so you can filter out what your degree already covers. 137 of 178 courses are free.">
+<title>Backprop — AI, data and technology courses</title>
+<meta name="description" content="Explore 966 learning resources from 28 providers, including all 795 courses in DataCamp's public catalogue. 169 offer free learning access. Follow the Forward Deployed Engineer path from 0 to 1.">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -131,6 +131,14 @@
   .search{flex:0 0 190px;border:1px solid var(--line);border-radius:8px;padding:7px 11px;
     font:inherit;font-size:13px;min-width:140px}
   .search:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,137,246,.12)}
+  .select{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff;max-width:100%}
+  .catalog-callout{display:flex;align-items:center;justify-content:space-between;gap:20px;border:1px solid var(--line);border-radius:var(--r);padding:22px;background:var(--soft)}
+  .catalog-callout h2{font-size:21px}.catalog-callout p{margin:6px 0 0;font-size:14px;color:var(--mute)}
+  .catalog-note{font-size:13px;padding:16px;background:var(--soft);border-radius:var(--r);margin-bottom:16px}
+  .catalog-note p{margin:5px 0}.results{color:var(--mute);font-size:13px;margin:0 0 10px}
+  .pagination{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;margin:24px 0;font-size:13px}
+  button:disabled{opacity:.45;cursor:default}
+  @media(max-width:600px){.catalog-callout{align-items:flex-start;flex-direction:column}.catalog-callout .btn{white-space:normal}}
 
   /* ---------- course list ---------- */
   .glist{display:flex;flex-direction:column;gap:10px}
@@ -218,22 +226,21 @@
     <a class="nlink" href="#fde">FDE 0 &rarr; 1</a>
     <a class="nlink hide" href="#retired">Retired exams</a>
     <a class="nlink hide" href="#degree">Your degree</a>
-    <a class="nlink" href="#courses">All 178</a>
+    <a class="nlink" href="#courses">All 966</a>
   </div>
 </nav>
 
 <header id="top">
   <div class="wrap">
-    <span class="kicker">FDE path added &middot; 3 December 2026</span>
-    <h1>Every AI course worth taking. <em>Find your next step.</em></h1>
-    <p class="lede">Most AI learning roadmaps still send people to exams that no longer exist. This one does not.
-      178 courses across 28 providers, each with its real cost, its current exam code, and an honest note on
-      whether it is worth your time. 137 of them are free. Then tell it which degree you are on, and it removes
-      what you are already being taught.</p>
+    <span class="kicker">DataCamp catalogue added &middot; 3 December 2026</span>
+    <h1>Build your next skill. <em>Find your next step.</em></h1>
+    <p class="lede">966 courses and learning resources across 28 providers, including DataCamp's full public
+      catalogue. Explore AI, data, software and cloud skills, or follow a curated career path.
+      169 offer free learning access. Filter by your degree to find the gaps in what you are already learning.</p>
     <div class="stats">
-      <div><b>178</b><span>courses checked</span></div>
-      <div><b>137</b><span>free learning access</span></div>
-      <div><b>79</b><span>award a certificate</span></div>
+      <div><b>966</b><span>learning resources</span></div>
+      <div><b>169</b><span>free learning access</span></div>
+      <div><b>795</b><span>DataCamp courses</span></div>
       <div><b>28</b><span>providers</span></div>
       <div><b>22</b><span>degrees mapped</span></div>
       <div><b>5</b><span>retired exams flagged</span></div>
@@ -242,6 +249,14 @@
 </header>
 
 <main>
+<section id="datacamp" style="padding-bottom:0">
+  <div class="wrap catalog-callout">
+    <div><h2>All of DataCamp, in one place</h2>
+      <p>795 public course listings across 40 technologies. Search Python, SQL, Claude, cloud tools and more.</p>
+      <p>Direct course links, levels, estimated durations and access details. Catalogue checked 3 December 2026.</p></div>
+    <button class="btn on" id="start-datacamp">Browse 795 DataCamp courses &rarr;</button>
+  </div>
+</section>
 <section id="tracks">
   <div class="wrap">
     <div class="shead">
@@ -304,7 +319,8 @@
 <div class="fbar" id="courses">
   <div class="wrap row">
     <button class="btn pill" id="togg" aria-expanded="false">Filters</button>
-    <input class="search" id="q" type="search" placeholder="Search 178 courses" aria-label="Search courses">
+    <input class="search" id="q" type="search" placeholder="Search 966 resources" aria-label="Search courses">
+    <select class="select" id="catalog-select" aria-label="Course catalogue"><option value="all">All resources</option><option value="datacamp">DataCamp · 795 courses</option></select>
     <span id="chips" style="display:flex;gap:6px"></span>
     <span class="sp" style="flex:1"></span>
     <button class="btn" id="copydone">Copy done</button>
@@ -325,7 +341,9 @@
         <button class="btn" data-l="beginner">Beginner</button>
         <button class="btn" data-l="intermediate">Intermediate</button>
         <button class="btn" data-l="advanced">Advanced</button>
+        <button class="btn" data-l="unspecified">Not specified</button>
       </div>
+      <div class="frow"><label class="lbl" for="technology">Technology</label><select class="select" id="technology"><option value="all">All technologies</option></select></div>
       <div class="frow"><span class="lbl">Topic</span><span id="topicbtns" style="display:contents"></span></div>
       <div class="frow"><span class="lbl">Provider</span><span id="platbtns" style="display:contents"></span></div>
     </div>
@@ -333,7 +351,14 @@
 </div>
 
 <section style="padding-top:22px">
-  <div class="wrap"><div id="list"></div></div>
+  <div class="wrap">
+    <div id="catalog-note" class="catalog-note hidden"></div>
+    <p class="results" id="result-count" role="status" aria-live="polite"></p>
+    <div id="list"></div>
+    <div class="pagination hidden" id="pagination" aria-label="Course pages">
+      <button class="btn" id="previous-page">&larr; Previous</button><span id="page-label"></span><button class="btn" id="next-page">Next &rarr;</button>
+    </div>
+  </div>
 </section>
 
 <footer>
@@ -341,9 +366,11 @@
     <p><b>How this list is maintained.</b> The original catalogue was checked on 12 November 2026,
       with a certification review on 23 November. The 12 new FDE resources were checked against their
       official pages on 3 December 2026; open their source details for prerequisites and certificate conditions.
-      This addition does not re-verify the rest of the catalogue. Where marketing disagrees with terms, the terms win.</p>
-    <p><b>Nothing here is an affiliate link.</b> 137 of the 178 courses are free, which makes most of this list
-      worth nothing in commission. That is rather the point: the ranking is not for sale.</p>
+      The 795 DataCamp listings were imported from its <a href="https://www.datacamp.com/courses-all">public catalogue</a>
+      on 3 December. Their metadata is source-checked; they have not each received an editorial review.
+      This import does not re-verify other providers. Where marketing disagrees with terms, the terms win.</p>
+    <p><b>Nothing here is an affiliate link.</b> 169 of the 966 learning resources offer free learning access.
+      The ranking is not for sale.</p>
     <p><b>University module lists</b> were read off each institution's own course pages where marked verified.
       Where a programme is marked unverified, it exists and the subject coverage is an informed estimate rather
       than a checked module mapping, usually because the module list is not published in English. Universities
@@ -358,7 +385,7 @@
 
 <div class="rail">
   <div class="wrap">
-    <b id="pdone">0 / 178</b>
+    <b id="pdone">0 / 966</b>
     <span class="bar"><i id="pbar"></i></span>
     <span id="pnote">Tick courses as you finish them. Progress saves in this browser.</span>
   </div>
@@ -368,6 +395,8 @@
 <script>
 const KEY="backprop.v1";
 let D=null, U=null, done={}, track="all", cost="all", level="all", topic="all", plat="all", q="";
+let catalog="all", technology="all", page=1;
+const PAGE_SIZE=48;
 let uni=null, country="all";
 try{ uni=localStorage.getItem("backprop.uni")||null; }catch(e){}
 try{ done=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ done={}; }
@@ -389,9 +418,16 @@ async function boot(){
     return;
   }
   const n=D.courses.length;
-  document.title="Backprop — "+n+" verified AI, ML and data science courses";
-  const requested=new URLSearchParams(location.search).get("track");
+  document.title="Backprop — "+n+" AI, data and technology learning resources";
+  const params=new URLSearchParams(location.search);
+  const requested=params.get("track");
   if(requested && Object.hasOwn(D.tracks,requested)) track=requested;
+  if(params.get("catalog")==="datacamp") catalog="datacamp";
+  if(Object.hasOwn(D.platforms,params.get("provider"))) plat=params.get("provider");
+  const technologies=[...new Set(D.courses.flatMap(c=>c.technologies||[]))].sort();
+  if(technologies.includes(params.get("technology"))) technology=params.get("technology");
+  document.getElementById("technology").innerHTML='<option value="all">All technologies</option>'+
+    technologies.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join("");
 
   document.getElementById("trackgrid").innerHTML=Object.entries(D.tracks).map(([k,v])=>{
     const c=D.courses.filter(x=>x.tracks.includes(k));
@@ -457,6 +493,8 @@ function renderUni(){
 
 function visible(){
   return D.courses.filter(c=>{
+    if(catalog!=="all" && c.catalog!==catalog) return false;
+    if(technology!=="all" && !(c.technologies||[]).includes(technology)) return false;
     if(track!=="all" && !c.tracks.includes(track)) return false;
     if(level!=="all" && c.level!==level) return false;
     if(topic!=="all" && c.topic!==topic) return false;
@@ -468,7 +506,7 @@ function visible(){
     if(cost==="gap" && covers().includes(c.topic)) return false;
     if(q){
       const h=(c.name+" "+c.why+" "+D.platforms[c.platform].name+" "+D.topics[c.topic]+" "+
-        c.tracks.map(k=>D.tracks[k].name+" "+k).join(" ")).toLowerCase();
+        c.tracks.map(k=>D.tracks[k].name+" "+k).join(" ")+" "+(c.technologies||[]).join(" ")+" "+(c.provider_topics||[]).join(" ")).toLowerCase();
       if(!h.includes(q)) return false;
     }
     return true;
@@ -481,18 +519,38 @@ function costTag(k){
   return `<span class="t ${cls}">${esc(D.costs[k]||k)}</span>`;
 }
 
-function render(){
+function render(resetPage=true){
+  if(resetPage) page=1;
   const vis=visible();
   const path=D.tracks[track]?.stages;
+  const pages=Math.max(1,Math.ceil(vis.length/PAGE_SIZE));
+  page=Math.min(page,pages);
+  const topicOrder=Object.keys(D.topics);
+  const sorted=vis.slice().sort((a,b)=>topicOrder.indexOf(a.topic)-topicOrder.indexOf(b.topic)||(b.core-a.core)||a.name.localeCompare(b.name));
+  const shown=path?vis:sorted.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE);
+  document.getElementById("result-count").textContent=vis.length+" matching resources"+
+    (vis.length&&!path?" · Showing "+((page-1)*PAGE_SIZE+1)+"–"+Math.min(page*PAGE_SIZE,vis.length):"");
+  document.getElementById("pagination").classList.toggle("hidden",!!path||pages===1);
+  document.getElementById("page-label").textContent="Page "+page+" of "+pages;
+  document.getElementById("previous-page").disabled=page===1;
+  document.getElementById("next-page").disabled=page===pages;
+  document.getElementById("catalog-select").value=catalog;
+  document.getElementById("technology").value=technology;
+  document.querySelectorAll("[data-p]").forEach(b=>b.classList.toggle("on",b.dataset.p===plat));
+  const note=document.getElementById("catalog-note");
+  note.classList.toggle("hidden",catalog!=="datacamp");
+  const dc=D.catalogs.datacamp;
+  note.innerHTML=`<b>${dc.count} DataCamp course listings</b><p>Public catalogue checked ${esc(dc.checked_on)}. Course metadata is from DataCamp; these additions are not individually ranked or assigned to career paths.</p><p>${esc(dc.access_note)}</p><a href="${esc(dc.source)}">View DataCamp catalogue</a> &middot; <a href="${esc(dc.pricing)}">Current plans and pricing</a>`;
+  syncLocation();
   const byTopic={};
-  vis.forEach(c=>{ (byTopic[c.topic]=byTopic[c.topic]||[]).push(c); });
+  shown.forEach(c=>{ (byTopic[c.topic]=byTopic[c.topic]||[]).push(c); });
   const order=Object.keys(D.topics).filter(k=>byTopic[k]);
 
   const catalogue = vis.length ? order.map(k=>{
     const items=byTopic[k].slice().sort((a,b)=>(b.core-a.core)||a.name.localeCompare(b.name));
     const f=items.filter(x=>FREE.includes(x.cost)).length;
     return `<div class="gh"><h3>${esc(D.topics[k])}</h3>
-        <span>${items.length} course${items.length>1?"s":""} &middot; ${f} free</span></div>
+        <span>${items.length} on this page &middot; ${f} free</span></div>
       <div class="glist">${items.map(card).join("")}</div>`;
   }).join("") : '<div class="empty"><b>Nothing matches those filters.</b><br>Try clearing one of them.</div>';
   if(path){
@@ -514,7 +572,7 @@ function render(){
       }).join("") : '<div class="empty"><b>No path courses match these filters.</b><br>Clear a filter to see the learning sequence.</div>');
   }else document.getElementById("list").innerHTML=catalogue;
 
-  const progressCourses=path ? D.courses.filter(c=>c.tracks.includes(track)) : D.courses;
+  const progressCourses=path ? D.courses.filter(c=>c.tracks.includes(track)) : catalog==="datacamp" ? D.courses.filter(c=>c.catalog==="datacamp") : D.courses;
   const total=progressCourses.length, d=progressCourses.filter(c=>done[c.id]).length;
   document.getElementById("pdone").textContent=d+" / "+total;
   document.getElementById("pbar").style.width=(d/total*100)+"%";
@@ -523,6 +581,8 @@ function render(){
     : (path?"FDE path: ":"")+Math.round(d/total*100)+"% complete. "+vis.length+" courses shown.";
 
   const ch=[];
+  if(catalog!=="all") ch.push(["catalog","DataCamp catalogue"]);
+  if(technology!=="all") ch.push(["technology",technology]);
   if(track!=="all") ch.push(["tr",D.tracks[track].name]);
   if(cost!=="all")  ch.push(["c",{free:"Free only",cert:"Has certificate",core:"Core only",todo:"Not done",gap:"My degree gap"}[cost]]);
   if(uni!==null && U && U.programmes[uni]) ch.push(["u",U.programmes[uni].short+" "+U.programmes[uni].level]);
@@ -530,7 +590,7 @@ function render(){
   if(topic!=="all") ch.push(["t",D.topics[topic]]);
   if(plat!=="all")  ch.push(["p",D.platforms[plat].name]);
   document.getElementById("chips").innerHTML=ch.map(([k,v])=>
-    `<span class="chip"><b>${esc(v)}</b><i data-x="${k}" title="Clear">&times;</i></span>`).join("");
+    `<span class="chip"><b>${esc(v)}</b><button class="mini" data-x="${k}" aria-label="Clear ${esc(v)}">&times;</button></span>`).join("");
 }
 
 function card(c){
@@ -545,9 +605,10 @@ function card(c){
       <div class="meta">
         <span class="t t-plat">${esc(p)}</span>
         <span class="t t-top">${esc(D.topics[c.topic])}</span>
-        <span class="t t-lvl">${esc(c.level)}</span>
+        <span class="t t-lvl">${c.level==="unspecified"?"Level not specified":esc(c.level)}</span>
+        ${(c.technologies||[]).map(t=>`<span class="t t-lvl">${esc(t)}</span>`).join("")}
         ${costTag(c.cost)}
-        ${c.cert?'<span class="t t-cert">CERTIFICATE</span>':""}
+        ${c.cert?`<span class="t t-cert">${esc(c.certificate_type||"CERTIFICATE")}</span>`:""}
         ${cov?'<span class="t t-cov">YOUR DEGREE COVERS THIS</span>':""}
         <span class="hrs">${esc(c.hours)}</span>
         ${c.resource_type?`<span class="t t-lvl">${esc(c.resource_type)}</span>`:""}
@@ -559,6 +620,10 @@ function card(c){
         <p><b>Cost:</b> ${esc(c.cost_note)}</p><p><b>Certificate:</b> ${esc(c.certificate_note)}</p>
         <p><b>Official sources:</b> ${c.sources.map((url,i)=>`<a href="${esc(url)}">${i===0?"Course page":"Supporting details"}</a>`).join(" &middot; ")}</p>
         </details>`:""}
+      ${c.catalog==="datacamp"?`<details class="verification"><summary>Catalogue checked ${esc(D.catalogs.datacamp.checked_on)} &middot; course details</summary>
+        <p>DataCamp topics: ${c.provider_topics.map(esc).join(", ")}. Durations are provider estimates. Check the course page for prerequisites and the full syllabus.</p>
+        <p>${esc(D.catalogs.datacamp.access_note)}</p><p>${esc(D.catalogs.datacamp.certificate_note)}</p>
+        <p><a href="${esc(c.url)}">Course page</a> &middot; <a href="${esc(D.catalogs.datacamp.source)}">Catalogue source</a> &middot; <a href="${esc(D.catalogs.datacamp.certificate_source)}">Completion awards</a></p></details>`:""}
     </div></div>`;
 }
 
@@ -574,14 +639,30 @@ function setGroup(sel,attr,val,fn){
 
 function selectTrack(value){
   track=value;
+  if(value!=="all") catalog=technology=plat="all";
   document.querySelectorAll("[data-tr]").forEach(b=>{
     b.classList.toggle("on",b.dataset.tr===track);
     b.setAttribute("aria-pressed",String(b.dataset.tr===track));
   });
+}
+
+function syncLocation(){
   const url=new URL(location.href);
-  track==="all" ? url.searchParams.delete("track") : url.searchParams.set("track",track);
+  for(const [key,value] of Object.entries({track,catalog,provider:plat,technology}))
+    value==="all" ? url.searchParams.delete(key) : url.searchParams.set(key,value);
   history.replaceState(null,"",url);
 }
+
+document.getElementById("start-datacamp").onclick=()=>{
+  document.getElementById("clear").onclick();
+  catalog="datacamp"; render();
+  document.getElementById("courses").scrollIntoView({block:"start"});
+};
+document.getElementById("catalog-select").onchange=e=>{catalog=e.target.value;render();};
+document.getElementById("technology").onchange=e=>{technology=e.target.value;render();};
+function turnPage(delta){page+=delta;render(false);document.getElementById("courses").scrollIntoView({block:"start"});}
+document.getElementById("previous-page").onclick=()=>turnPage(-1);
+document.getElementById("next-page").onclick=()=>turnPage(1);
 
 document.getElementById("start-fde").onclick=()=>{
   document.getElementById("clear").onclick();
@@ -615,6 +696,8 @@ document.addEventListener("click",async e=>{
 
   const x=e.target.closest("[data-x]");
   if(x){ const k=x.dataset.x;
+    if(k==="catalog") catalog="all";
+    if(k==="technology") technology="all";
     if(k==="tr") selectTrack("all");
     if(k==="u"){ uni=null; try{ localStorage.removeItem("backprop.uni"); }catch(err){} renderUni(); }
     if(k==="c")  setGroup("[data-c]","c","all",v=>cost=v);
@@ -627,7 +710,7 @@ document.addEventListener("click",async e=>{
 document.addEventListener("change",e=>{
   const id=e.target.dataset.id; if(!id) return;
   if(e.target.checked) done[id]=1; else delete done[id];
-  save(); render();
+  save(); render(false);
 });
 
 let qt; document.getElementById("q").addEventListener("input",e=>{
@@ -635,7 +718,7 @@ let qt; document.getElementById("q").addEventListener("input",e=>{
 
 document.getElementById("clear").onclick=()=>{
   clearTimeout(qt);
-  selectTrack("all"); cost=level=topic=plat="all"; q=""; document.getElementById("q").value="";
+  selectTrack("all"); cost=level=topic=plat=catalog=technology="all"; q=""; document.getElementById("q").value="";
   uni=null; country="all"; try{ localStorage.removeItem("backprop.uni"); }catch(e){} renderUni();
   document.querySelectorAll("[data-tr]").forEach(b=>b.classList.remove("on"));
   [["[data-c]","c"],["[data-l]","l"],["[data-t]","t"],["[data-p]","p"]].forEach(([s,a])=>

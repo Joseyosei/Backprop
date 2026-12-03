@@ -54,6 +54,14 @@ gaps in it is worth less than one without. Do not invent a change to look busy.
 
 ## Rebuild
 
+DataCamp catalogue refreshes use `import_datacamp.py` and the sanitized snapshot in
+`data/datacamp-catalog.json`. Confirm the complete public source count, unique course IDs and direct
+URLs. Imported metadata is distinct from an editorial review. Do not infer missing levels or assign
+every imported course to a career path. Preserve existing IDs and review removals explicitly.
+Never commit raw browser saves, account details, progress records, or search credentials.
+Run `python3 tests/test_datacamp.py` and `node tests/catalog_ui.test.cjs` after catalogue changes;
+update their count assertions when the verified source total changes.
+
 ```bash
 python3 verify.py          # integrity check, must pass
 python3 build_site.py      # regenerates dist/index.html with data inlined

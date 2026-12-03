@@ -1,8 +1,28 @@
 # Backprop
 
-A hand-checked map of AI, machine learning and data science courses.
+A map of AI, data and technology courses, with curated career paths and sourced catalogue metadata.
 
-**178 courses across 28 providers. 137 of them are free. 22 university programmes mapped.**
+**966 learning resources across 28 providers. 169 offer free learning access. 22 university programmes mapped.**
+
+Includes **all 795 courses in DataCamp's public catalogue**, checked on 3 December 2026.
+Browse `/?catalog=datacamp#courses`, filter by 40 technologies, or search by title and topic.
+Results are paginated in groups of 48; filtering and search always cover the entire catalogue.
+
+The import adds 788 courses and updates seven existing course records without changing their IDs,
+preserving locally saved progress. Existing DataCamp tracks, the bundle and project idea remain separately
+labelled and do not count toward the 795 individual courses. The FDE path remains a curated 12-resource sequence.
+
+The public catalogue and its complete public search response both reported 795 courses. The signed-in
+Learn page reported 744; these surfaces have different totals. All 48 course links inspected on the Learn
+page were present in the public snapshot. No claim is made that every listing is available under every
+account or plan. The snapshot contains public metadata only, with no account details or learning progress.
+
+DataCamp's levels, technologies, topics, estimated durations and paid/free flags are preserved from its
+catalogue. Two courses have no specified level. AI Tutor durations are shown separately when different.
+Statements of accomplishment are labelled as completion awards, not professional certifications.
+Subscription courses are not marked free just because a first chapter is free. AI Tutor credits and
+external service costs may apply. Imported courses have factual topic notes and are not automatically
+assigned to career tracks or presented as individually reviewed recommendations.
 
 Every exam code verified by hand.
 
@@ -78,6 +98,8 @@ universities.json    degree programmes and their module lists
 dist/logo.svg        the mark
 dist/vercel.json     headers and clean URLs
 courses.json         the course database, the thing worth editing
+data/datacamp-catalog.json  complete sanitized DataCamp metadata snapshot
+import_datacamp.py    repeatable importer that preserves existing course IDs
 build_data.py        historical import script (requires an external source file)
 index.html           the page template (fetches courses.json in dev)
 DEPLOY.md            deployment steps
@@ -91,6 +113,8 @@ the provider's own pages, and `python3 verify.py` must pass before anything is c
 ```bash
 python3 verify.py      # integrity check
 python3 build_site.py  # rebuild dist/index.html
+python3 tests/test_datacamp.py  # importer coverage and progress-ID checks
+node tests/catalog_ui.test.cjs # filtering, pagination, progress and FDE rendering
 ```
 
 ## Run it locally
@@ -113,19 +137,32 @@ npm i -g vercel && cd dist && vercel --prod
 
 `courses.json` is the course database. `universities.json` holds the degree programmes.
 Each course entry carries cost, hours, level, topic, track, whether a certificate is awarded, and a
-written note on whether it is worth taking.
+written note. Curated entries explain their role; catalogue imports describe their listed subject.
 
 Rules for an entry:
 
 - Verify against the provider's own pages, not a third-party listicle
 - Where a provider's marketing disagrees with its terms, the terms win
 - Record the real cost, including whether the exam fee is separate
-- The note says whether it is worth someone's time, not what it covers
+- Curated entries include an editorial note; catalogue imports must clearly identify their metadata source
+
+To regenerate the DataCamp entries from the checked-in snapshot, run `python3 import_datacamp.py`.
+To refresh, save the complete public DataCamp course search response locally, then run:
+
+```bash
+python3 import_datacamp.py --source /path/to/public-courses.json --checked-on YYYY-MM-DD
+python3 verify.py
+python3 build_site.py
+```
+
+The importer rejects partial results, private/non-course records, duplicate IDs/URLs/titles, unknown
+topics and invalid metadata. Removed source IDs require review rather than silently dropping progress.
+Only a whitelist of factual fields is retained; never commit raw signed-in pages or browser files.
+Update page/README counts and the dated changelog after a refresh.
 
 ## No affiliate links
 
-137 of the 178 courses are free, which makes most of this list worth nothing in commission.
-That is the point: the ranking is not for sale.
+169 of the 966 resources offer free learning access. The ranking is not for sale.
 
 ## Changelog
 
@@ -134,6 +171,6 @@ pass is dated there.
 
 ## Licence
 
-MIT for the code. The course data is factual information about third-party offerings, gathered by
-hand. Provider names and exam codes are used descriptively to identify their own courses.
+MIT for the code. The course data is factual information about third-party offerings, gathered from
+official sources. Provider names and exam codes are used descriptively to identify their own courses.
 Backprop is independent and not affiliated with, endorsed by, or sponsored by any provider listed.

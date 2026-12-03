@@ -4,6 +4,33 @@ Freshness is the product. Every verification pass gets an entry here with the da
 
 ## 2026-12-03
 
+Imported the full public DataCamp catalogue: 795 unique courses across 40 technologies. Added 788
+entries and refreshed seven existing entries, retaining their IDs for saved progress and replacing
+generic track URLs with direct course URLs. The site now has 966 learning resources, with 169 offering
+free learning access. Existing tracks, the course bundle and project idea remain separately labelled.
+
+The official public catalogue and complete public search response reported 795 courses; the signed-in
+Learn catalogue reported 744. All 48 Learn course links inspected were found in the public snapshot.
+The count difference is documented, not treated as evidence of identical account availability.
+Stored only factual public metadata, no copied course descriptions, account records or private progress.
+Two unspecified levels remain unspecified. Standard and AI Tutor duration estimates are distinguished.
+Paid/free flags come from the public source. Completion statements are distinguished from professional
+certifications, with access conditions and links to DataCamp's pricing and help pages.
+
+Added a dedicated DataCamp view, technology filters, shareable catalogue/provider/technology URLs,
+48-item pagination and full-catalogue search. Retained the ordered FDE path and browser progress.
+Added a sanitized source snapshot and repeatable importer with completeness and deduplication checks.
+Broadened page copy to distinguish imported catalogue metadata from curated career recommendations.
+
+Sources: https://www.datacamp.com/courses-all, https://app.datacamp.com/learn/courses,
+DataCamp's public production_global_search_v2 course index, https://www.datacamp.com/pricing,
+https://support.datacamp.com/en-us/articles/17753682-can-i-earn-cpd-credits-on-datacamp.
+
+Validation: integrity check and standalone build passed; seven importer tests passed; rendering tests
+passed for both source and built pages, covering all 17 DataCamp pages without gaps or duplicates,
+search, combined filters, shareable URLs, unknown levels, saved progress and FDE ordering. The standalone
+795-course catalogue was also visually checked in Brave. No live account progress was imported.
+
 Added 12 resources checked on their official pages: CS50 Python, CS50 SQL, Introduction to GitHub,
 MIT Missing Semester, YC How to Plan an MVP, FastAPI Tutorial, Full Stack Open, Docker's container
 learning path, LLM Zoomcamp, Data Engineering Zoomcamp, Kubernetes Basics and Google Technical Writing One.

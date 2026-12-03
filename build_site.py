@@ -22,8 +22,11 @@ old = '''async function boot(){
   }
 '''
 assert old in html, "bootstrap block not found in index.html; update build_site.py"
+def script_json(value):
+    return json.dumps(value, separators=(",", ":")).replace("<", "\\u003c")
+
 html = html.replace(old, "const DATA_BLOB=%s;\nconst UNI_BLOB=%s;\nfunction boot(){\n  D=DATA_BLOB; U=UNI_BLOB;\n"
-                    % (json.dumps(cd, separators=(",", ":")), json.dumps(un, separators=(",", ":"))))
+                    % (script_json(cd), script_json(un)))
 
 b64 = base64.b64encode((root / "logo.svg").read_bytes()).decode()
 html = html.replace('src="/logo.svg"', 'src="data:image/svg+xml;base64,%s"' % b64)

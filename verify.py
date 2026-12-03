@@ -4,6 +4,8 @@ import json, re, sys, pathlib
 from datetime import date
 
 root = pathlib.Path(__file__).parent
+sys.path.insert(0, str(root))
+from import_datacamp import validate as validate_catalog, merge as merge_catalog
 problems = []
 
 d = json.loads((root / "courses.json").read_text(encoding="utf-8"))
@@ -17,7 +19,7 @@ for c in d["courses"]:
     if tag in ids:
         problems.append(f"{tag}: duplicate id")
     ids.add(tag)
-    for field in ("name", "platform", "topic", "cost", "hours", "url", "why", "level", "tracks"):
+    for field in ("name", "platform", "topic", "cost", "hours", "url", "why", "level"):
         if not c.get(field) and c.get(field) is not False:
             problems.append(f"{tag}: missing {field}")
     if c["platform"] not in d["platforms"]:
@@ -28,8 +30,10 @@ for c in d["courses"]:
         problems.append(f"{tag}: unknown cost {c['cost']}")
     if not re.match(r"^https://", c["url"]):
         problems.append(f"{tag}: url is not https: {c['url']}")
-    if c["level"] not in ("beginner", "intermediate", "advanced"):
+    if c["level"] not in ("beginner", "intermediate", "advanced") and not (c.get("catalog") == "datacamp" and c["level"] == "unspecified"):
         problems.append(f"{tag}: bad level {c['level']}")
+    if not isinstance(c.get("tracks"), list) or (not c["tracks"] and c.get("catalog") != "datacamp"):
+        problems.append(f"{tag}: missing tracks")
     if len(c["why"]) < 40:
         problems.append(f"{tag}: why is too short to be useful")
     for track in c['tracks']:
@@ -48,6 +52,22 @@ for c in d["courses"]:
         for source in c.get('sources', []):
             if not source.startswith('https://'):
                 problems.append(f"{tag}: non-HTTPS source")
+
+try:
+    snapshot = json.loads((root / "data" / "datacamp-catalog.json").read_text(encoding="utf-8"))
+    validate_catalog(snapshot)
+    catalog_courses = [c for c in d["courses"] if c.get("catalog") == "datacamp"]
+    if len(catalog_courses) != snapshot["expected_count"]:
+        problems.append("DataCamp: imported count differs from complete source snapshot")
+    if {c.get("datacamp_id") for c in catalog_courses} != {c["id"] for c in snapshot["courses"]}:
+        problems.append("DataCamp: source coverage mismatch")
+    if len({c["url"] for c in catalog_courses}) != len(catalog_courses):
+        problems.append("DataCamp: duplicate course URL")
+    expected = merge_catalog(json.loads(json.dumps(d)), snapshot)
+    if expected != d:
+        problems.append("DataCamp metadata is stale; run import_datacamp.py")
+except (ValueError, KeyError, TypeError) as error:
+    problems.append(f"DataCamp snapshot: {error}")
 
 for key, track in d['tracks'].items():
     if 'stages' not in track:
