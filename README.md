@@ -2,7 +2,7 @@
 
 A hand-checked map of AI, machine learning and data science courses.
 
-**166 courses across 23 providers. 125 of them are free. 22 university programmes mapped.**
+**178 courses across 28 providers. 137 of them are free. 22 university programmes mapped.**
 
 Every exam code verified by hand.
 
@@ -56,7 +56,19 @@ unverified and treated as estimates.
 ## Tracks
 
 AI Engineer, ML Engineer, Data Scientist, MLOps and Platform, Research, Systems and GPU,
-Product Builder, Complete Beginner.
+Product Builder, Complete Beginner, Forward Deployed Engineer (0 to 1).
+
+## Forward Deployed Engineer: 0 to 1
+
+A seven-stage sequence of 12 official courses, tutorials and lectures, starting with Python and
+Git and ending with a customer handoff. Customer discovery, SQL, APIs, full-stack development,
+containers, RAG evaluation and optional infrastructure depth each have a suggested portfolio
+milestone. These milestones are Backprop recommendations, not provider certification requirements.
+
+Open `/?track=fde#courses` or select the FDE track. Progress uses the existing browser storage.
+Each addition records its official sources, check date, prerequisites, access costs and certificate
+conditions. Learning materials are free; hosted services, APIs and optional credentials can cost extra.
+The new providers are GitHub, FastAPI, Docker, DataTalks.Club and Y Combinator.
 
 ## Structure
 
@@ -66,7 +78,7 @@ universities.json    degree programmes and their module lists
 dist/logo.svg        the mark
 dist/vercel.json     headers and clean URLs
 courses.json         the course database, the thing worth editing
-build_data.py        regenerates courses.json
+build_data.py        historical import script (requires an external source file)
 index.html           the page template (fetches courses.json in dev)
 DEPLOY.md            deployment steps
 ```
@@ -112,7 +124,7 @@ Rules for an entry:
 
 ## No affiliate links
 
-125 of the 166 courses are free, which makes most of this list worth nothing in commission.
+137 of the 178 courses are free, which makes most of this list worth nothing in commission.
 That is the point: the ranking is not for sale.
 
 ## Changelog

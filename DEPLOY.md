@@ -19,13 +19,14 @@ In the Vercel project: Settings -> Domains -> Add.
 Point `backprop.school` there, or buy it inside Vercel so DNS is automatic.
 
 ## Updating the course list
-`courses.json` is the database. `build_data.py` regenerates it.
-`site.html` has the data inlined so the site works as a single file with no fetch.
-To rebuild after editing the data:
+
+Edit `courses.json` directly and follow `MAINTENANCE.md`. The old `build_data.py` and
+`extend_data.py` scripts depend on external files and are historical imports, not the current rebuild.
+
 ```bash
-python3 build_data.py            # regenerates courses.json
-python3 -c "import json,re,base64,os; \
-  html=open('index.html').read(); d=json.load(open('courses.json')); \
-  [c.pop('phase',None) for c in d['courses']]; \
-  print('edit build step in DEPLOY.md if you change the template')"
+python3 verify.py
+python3 build_site.py
 ```
+
+Commit the data, template and rebuilt `dist/index.html` together. The repository root serves the
+fetch-based template; `dist/` is self-contained. FDE stages live in `courses.json` under `tracks.fde.stages`.

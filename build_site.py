@@ -3,11 +3,11 @@
 import json, re, base64, os, pathlib
 
 root = pathlib.Path(__file__).parent
-html = (root / "index.html").read_text()
-cd = json.load(open(root / "courses.json"))
+html = (root / "index.html").read_text(encoding="utf-8")
+cd = json.loads((root / "courses.json").read_text(encoding="utf-8"))
 for c in cd["courses"]:
     c.pop("phase", None)
-un = json.load(open(root / "universities.json"))
+un = json.loads((root / "universities.json").read_text(encoding="utf-8"))
 
 old = '''async function boot(){
   try{
@@ -31,6 +31,6 @@ html = html.replace('href="/logo.svg"', 'href="data:image/svg+xml;base64,%s"' % 
 html = re.sub(r"\n{3,}", "\n\n", html)
 
 os.makedirs(root / "dist", exist_ok=True)
-(root / "dist" / "index.html").write_text(html)
-(root / "site.html").write_text(html)
+(root / "dist" / "index.html").write_text(html, encoding="utf-8")
+(root / "site.html").write_text(html, encoding="utf-8")
 print("dist/index.html written,", len(html), "bytes")

@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-23",
+ "updated": "2026-12-03",
  "platforms": {
   "dc": {
    "name": "DataCamp",
@@ -92,6 +92,26 @@
   "oss": {
    "name": "Open source / community",
    "kind": "free"
+  },
+  "gh": {
+   "name": "GitHub",
+   "kind": "free"
+  },
+  "fastapi": {
+   "name": "FastAPI",
+   "kind": "free"
+  },
+  "docker": {
+   "name": "Docker",
+   "kind": "free"
+  },
+  "dtc": {
+   "name": "DataTalks.Club",
+   "kind": "free"
+  },
+  "yc": {
+   "name": "Y Combinator",
+   "kind": "free"
   }
  },
  "topics": {
@@ -114,7 +134,8 @@
   "qc": "Quantum computing",
   "aud": "Speech and audio",
   "ts": "Time series and forecasting",
-  "career": "Career, interview and portfolio"
+  "career": "Career, interview and portfolio",
+  "delivery": "Customer discovery and delivery"
  },
  "tracks": {
   "aie": {
@@ -148,6 +169,74 @@
   "new": {
    "name": "Complete Beginner",
    "blurb": "No coding or AI background assumed. Free, gentle, well-made starting points only."
+  },
+  "fde": {
+   "name": "Forward Deployed Engineer",
+   "blurb": "0 to 1: learn to code, understand a customer problem, integrate data and APIs, then build, evaluate and hand over a working solution.",
+   "stages": [
+    {
+     "name": "Start from zero",
+     "intro": "No coding experience required. Complete Python first; then practise Git and the command line.",
+     "courses": [
+      "fde-python",
+      "fde-github",
+      "fde-tools"
+     ],
+     "deliverable": "Build a Python CSV-cleaning tool with tests, a README and a pull request."
+    },
+    {
+     "name": "Understand the customer",
+     "intro": "Choose one real workflow and define the smallest useful improvement before building.",
+     "courses": [
+      "fde-discovery"
+     ],
+     "deliverable": "Interview a potential user. Write a one-page brief with the current workflow, constraints, success metric and acceptance criteria."
+    },
+    {
+     "name": "Connect data and APIs",
+     "intro": "Use your Python foundation to model data and expose a tested service.",
+     "courses": [
+      "fde-sql",
+      "fde-api"
+     ],
+     "deliverable": "Import a messy dataset into SQL and build an API with validation, authentication and integration tests."
+    },
+    {
+     "name": "Ship a usable application",
+     "intro": "Full Stack Open assumes programming, database and Git fluency. Practise the earlier stages before starting it.",
+     "courses": [
+      "fde-fullstack",
+      "fde-docker"
+     ],
+     "deliverable": "Connect a customer-facing UI to your API. Run the app and database with Compose and demo the workflow to your user."
+    },
+    {
+     "name": "Add and evaluate AI",
+     "intro": "Start after Python, the command line and Docker. Add AI only where it improves the agreed workflow.",
+     "courses": [
+      "fde-llm"
+     ],
+     "deliverable": "Build a RAG assistant over approved documents. Compare it with a non-AI baseline; measure answer quality, latency and cost, and test access boundaries."
+    },
+    {
+     "name": "Extend for the deployment environment",
+     "intro": "Optional depth: take these when the customer needs data pipelines or Kubernetes. A small pilot does not need every infrastructure tool.",
+     "courses": [
+      "fde-data",
+      "fde-kubernetes"
+     ],
+     "optional": true,
+     "deliverable": "Document the hosting choice, data refresh strategy, secrets, monitoring, rollback and support owner. Add pipelines or a cluster only if required."
+    },
+    {
+     "name": "Hand over the first solution",
+     "intro": "Finish with a usable handoff and evidence that the solution helps its intended user.",
+     "courses": [
+      "fde-writing"
+     ],
+     "deliverable": "Deliver a demo, setup guide, architecture diagram, runbook and measured case study. Ask a new user to follow the documentation without your help."
+    }
+   ]
   }
  },
  "costs": {
@@ -3260,6 +3349,325 @@
     "prod"
    ],
    "phase": 0
+  },
+  {
+   "id": "fde-python",
+   "name": "CS50's Introduction to Programming with Python",
+   "platform": "hv",
+   "topic": "py",
+   "cost": "free",
+   "hours": "10 weeks of material",
+   "core": true,
+   "cert": true,
+   "url": "https://cs50.harvard.edu/python/",
+   "why": "A first coding course with exercises, testing and a final project. Use it to become comfortable debugging the scripts that connect customer data and services.",
+   "level": "beginner",
+   "tracks": [
+    "fde",
+    "new",
+    "prod",
+    "ds"
+   ],
+   "resource_type": "Course",
+   "prerequisites": "No prior programming experience required.",
+   "certificate_note": "Free CS50 certificate after at least 70% on every problem and the final project. The optional edX verified certificate is separate.",
+   "cost_note": "Learning materials are freely accessible.",
+   "verified_on": "2026-12-03",
+   "sources": [
+    "https://cs50.harvard.edu/python/",
+    "https://cs50.harvard.edu/python/certificate/"
+   ]
+  },
+  {
+   "id": "fde-github",
+   "name": "Introduction to GitHub",
+   "platform": "gh",
+   "topic": "port",
+   "cost": "free",
+   "hours": "Less than 1 hour",
+   "core": true,
+   "cert": false,
+   "url": "https://github.com/skills/introduction-to-github",
+   "why": "Practise branches, commits and pull requests in a real repository. A small first step toward reviewing changes and collaborating on a customer implementation.",
+   "level": "beginner",
+   "tracks": [
+    "fde",
+    "new",
+    "prod",
+    "aie"
+   ],
+   "resource_type": "Exercise",
+   "prerequisites": "No prerequisites; a GitHub account is needed for the exercise.",
+   "certificate_note": "No completion certificate advertised on the linked resource.",
+   "cost_note": "Public exercise materials are free. The provider recommends a public repository; private repositories consume Actions minutes.",
+   "verified_on": "2026-12-03",
+   "sources": [
+    "https://github.com/skills/introduction-to-github"
+   ]
+  },
+  {
+   "id": "fde-tools",
+   "name": "The Missing Semester of Your CS Education",
+   "platform": "un",
+   "topic": "port",
+   "cost": "free",
+   "hours": "9 lectures (2026)",
+   "core": true,
+   "cert": false,
+   "url": "https://missing.csail.mit.edu/",
+   "why": "Build fluency with the shell, Git, debugging and shipping code. These tools make it easier to investigate an unfamiliar customer environment and reproduce a problem.",
+   "level": "beginner",
+   "tracks": [
+    "fde",
+    "new",
+    "prod",
+    "ops"
+   ],
+   "resource_type": "Course",
+   "prerequisites": "Take after basic programming; the course introduces the tools themselves.",
+   "certificate_note": "No completion certificate advertised on the linked resource.",
+   "cost_note": "Learning materials are freely accessible.",
+   "verified_on": "2026-12-03",
+   "sources": [
+    "https://missing.csail.mit.edu/"
+   ]
+  },
+  {
+   "id": "fde-discovery",
+   "name": "How to Plan an MVP",
+   "platform": "yc",
+   "topic": "delivery",
+   "cost": "free",
+   "hours": "Self-paced lecture",
+   "core": true,
+   "cert": false,
+   "url": "https://www.ycombinator.com/library/6f-how-to-plan-an-mvp",
+   "why": "Use this Startup School lecture to turn customer conversations into a small, testable first solution. Practise identifying the problem and limiting scope before choosing technology.",
+   "level": "beginner",
+   "tracks": [
+    "fde",
+    "new",
+    "prod"
+   ],
+   "resource_type": "Lecture",
+   "prerequisites": "No technical prerequisites.",
+   "certificate_note": "No completion certificate advertised on the linked resource.",
+   "cost_note": "Learning materials are freely accessible.",
+   "verified_on": "2026-12-03",
+   "sources": [
+    "https://www.ycombinator.com/library/6f-how-to-plan-an-mvp"
+   ]
+  },
+  {
+   "id": "fde-sql",
+   "name": "CS50's Introduction to Databases with SQL",
+   "platform": "hv",
+   "topic": "de",
+   "cost": "free",
+   "hours": "7 weeks of material",
+   "core": true,
+   "cert": true,
+   "url": "https://cs50.harvard.edu/sql/",
+   "why": "Learn to model, query and update relational data before attempting a customer integration. The assignments build a foundation for investigating joins, data quality and performance.",
+   "level": "beginner",
+   "tracks": [
+    "fde",
+    "new",
+    "ds",
+    "prod"
+   ],
+   "resource_type": "Course",
+   "prerequisites": "Introductory SQL course; can be taken before CS50x.",
+   "certificate_note": "Free CS50 certificate after at least 70% on every problem and the final project. The optional edX verified certificate is separate.",
+   "cost_note": "Learning materials are freely accessible.",
+   "verified_on": "2026-12-03",
+   "sources": [
+    "https://cs50.harvard.edu/sql/",
+    "https://cs50.harvard.edu/sql/certificate/"
+   ]
+  },
+  {
+   "id": "fde-api",
+   "name": "FastAPI Tutorial - User Guide",
+   "platform": "fastapi",
+   "topic": "web",
+   "cost": "free",
+   "hours": "Self-paced tutorial",
+   "core": true,
+   "cert": false,
+   "url": "https://fastapi.tiangolo.com/tutorial/",
+   "why": "Work through an API implementation with validation, security, database access and tests. Use it as the backend for a small integration that another developer can operate.",
+   "level": "intermediate",
+   "tracks": [
+    "fde",
+    "prod",
+    "aie"
+   ],
+   "resource_type": "Tutorial",
+   "prerequisites": "Python basics; review the linked Python types and async introductions as needed.",
+   "certificate_note": "No completion certificate advertised on the linked resource.",
+   "cost_note": "Learning materials are freely accessible.",
+   "verified_on": "2026-12-03",
+   "sources": [
+    "https://fastapi.tiangolo.com/tutorial/"
+   ]
+  },
+  {
+   "id": "fde-fullstack",
+   "name": "Full Stack Open",
+   "platform": "un",
+   "topic": "web",
+   "cost": "free",
+   "hours": "14 parts; 15-20 hrs per part",
+   "core": true,
+   "cert": true,
+   "url": "https://fullstackopen.com/en/",
+   "why": "Build a working web interface backed by APIs, with testing and deployment practice. A substantial course for turning a technically correct integration into something a customer can use.",
+   "level": "intermediate",
+   "tracks": [
+    "fde",
+    "prod"
+   ],
+   "resource_type": "Course",
+   "prerequisites": "Good programming skills, basic web and database knowledge, and Git. The provider suggests 100-200 hours of programming practice first.",
+   "certificate_note": "Free certificate subject to the course exercise requirements; see the course general information.",
+   "cost_note": "Learning materials are freely accessible.",
+   "verified_on": "2026-12-03",
+   "sources": [
+    "https://fullstackopen.com/en/",
+    "https://fullstackopen.com/en/part0/general_info/"
+   ]
+  },
+  {
+   "id": "fde-docker",
+   "name": "Get Started with Docker Containers",
+   "platform": "docker",
+   "topic": "ops",
+   "cost": "free",
+   "hours": "4 lessons; 77 min total",
+   "core": true,
+   "cert": false,
+   "url": "https://docs.docker.com/learn/paths/get-started-with-docker-containers/",
+   "why": "Learn containers, persistent data and Compose with a small application. Use the result to make a customer demo reproducible across development machines.",
+   "level": "beginner",
+   "tracks": [
+    "fde",
+    "ops",
+    "prod",
+    "new"
+   ],
+   "resource_type": "Learning path",
+   "prerequisites": "For developers new to Docker; practise the command line first.",
+   "certificate_note": "No completion certificate advertised on the linked resource.",
+   "cost_note": "Learning materials are free. Software licensing and any hosted infrastructure are separate from course access.",
+   "verified_on": "2026-12-03",
+   "sources": [
+    "https://docs.docker.com/learn/paths/get-started-with-docker-containers/"
+   ]
+  },
+  {
+   "id": "fde-llm",
+   "name": "LLM Zoomcamp",
+   "platform": "dtc",
+   "topic": "rag",
+   "cost": "free",
+   "hours": "Self-paced; 7 curriculum modules",
+   "core": true,
+   "cert": true,
+   "url": "https://datatalks.club/blog/llm-zoomcamp.html",
+   "why": "Build a RAG application with retrieval evaluation, monitoring and a final project. Use it to test whether an AI feature improves a real workflow, rather than stopping at a demo.",
+   "level": "intermediate",
+   "tracks": [
+    "fde",
+    "aie",
+    "prod"
+   ],
+   "resource_type": "Course",
+   "prerequisites": "Python, command line and Docker; no previous AI or ML experience required.",
+   "certificate_note": "Certificate requires a live cohort, an on-time final project and three peer reviews. Self-paced study does not award a certificate.",
+   "cost_note": "Course materials are free. Budget separately for any model APIs or hosted infrastructure used in your implementation.",
+   "verified_on": "2026-12-03",
+   "sources": [
+    "https://datatalks.club/blog/llm-zoomcamp.html"
+   ]
+  },
+  {
+   "id": "fde-data",
+   "name": "Data Engineering Zoomcamp",
+   "platform": "dtc",
+   "topic": "de",
+   "cost": "free",
+   "hours": "9-week programme",
+   "core": false,
+   "cert": true,
+   "url": "https://datatalks.club/blog/data-engineering-zoomcamp.html",
+   "why": "Optional depth for deployments with substantial ingestion and transformation work. Practise orchestration, warehouses and pipelines, then document a complete data project.",
+   "level": "intermediate",
+   "tracks": [
+    "fde",
+    "ops",
+    "ds"
+   ],
+   "resource_type": "Course",
+   "prerequisites": "Basic command-line use and SQL; Python experience is helpful.",
+   "certificate_note": "Certificate requires a live cohort, an on-time capstone and three peer reviews.",
+   "cost_note": "Course materials are free. Cloud services used for exercises can have separate usage charges.",
+   "verified_on": "2026-12-03",
+   "sources": [
+    "https://datatalks.club/blog/data-engineering-zoomcamp.html"
+   ]
+  },
+  {
+   "id": "fde-kubernetes",
+   "name": "Learn Kubernetes Basics",
+   "platform": "oss",
+   "topic": "ops",
+   "cost": "free",
+   "hours": "6 modules",
+   "core": false,
+   "cert": false,
+   "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/",
+   "why": "Optional deployment practice for teams that already use Kubernetes. Learn to deploy, inspect, expose, scale and update an application; use a simpler host when a cluster is unnecessary.",
+   "level": "intermediate",
+   "tracks": [
+    "fde",
+    "ops"
+   ],
+   "resource_type": "Tutorial",
+   "prerequisites": "Containers and command-line basics; a learning cluster is needed for the exercises.",
+   "certificate_note": "No completion certificate advertised on the linked resource.",
+   "cost_note": "Tutorial materials are free. A hosted cluster can incur infrastructure charges.",
+   "verified_on": "2026-12-03",
+   "sources": [
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/"
+   ]
+  },
+  {
+   "id": "fde-writing",
+   "name": "Technical Writing One",
+   "platform": "gg",
+   "topic": "delivery",
+   "cost": "free",
+   "hours": "2 hrs self-study; optional class 2.5-3 hrs",
+   "core": true,
+   "cert": false,
+   "url": "https://developers.google.com/tech-writing/one",
+   "why": "Practise writing for the reader, defining scope and explaining a technical system clearly. Apply it to a handoff guide and runbook that the customer can use after you leave.",
+   "level": "beginner",
+   "tracks": [
+    "fde",
+    "new",
+    "prod"
+   ],
+   "resource_type": "Course",
+   "prerequisites": "Some English writing proficiency; no previous technical-writing training required.",
+   "certificate_note": "Google does not award a certificate for this course.",
+   "cost_note": "Learning materials are freely accessible.",
+   "verified_on": "2026-12-03",
+   "sources": [
+    "https://developers.google.com/tech-writing/one",
+    "https://developers.google.com/tech-writing/overview"
+   ]
   }
  ]
 }

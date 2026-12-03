@@ -2,6 +2,32 @@
 
 Freshness is the product. Every verification pass gets an entry here with the date it was checked.
 
+## 2026-12-03
+
+Added 12 resources checked on their official pages: CS50 Python, CS50 SQL, Introduction to GitHub,
+MIT Missing Semester, YC How to Plan an MVP, FastAPI Tutorial, Full Stack Open, Docker's container
+learning path, LLM Zoomcamp, Data Engineering Zoomcamp, Kubernetes Basics and Google Technical Writing One.
+The catalogue now has 178 entries, 137 with free learning access, 79 advertising a certificate
+(including conditional cohort awards), 28 providers and 21 topics.
+
+Added the Forward Deployed Engineer 0-to-1 track with seven ordered stages, prerequisite guidance,
+optional infrastructure depth, portfolio milestones, a shareable URL and track-specific progress.
+Every new entry includes `verified_on`, `sources`, `prerequisites`, `resource_type`, `cost_note` and
+`certificate_note`. No new exams or invented hourly estimates were added. The rest of the catalogue
+and retired-exam ledger were not re-verified in this pass.
+
+Certificates: CS50 requires at least 70% on all problems and the final project; its edX verified
+certificate is separate. Full Stack Open's certificate is free subject to its exercise requirements.
+Both Zoomcamp certificates require a live cohort, an on-time project and three peer reviews.
+Google explicitly does not award a certificate. Other resources do not advertise one on the linked page.
+
+Official course pages and supporting evidence are stored in each new entry's `sources` array.
+Course links now use normal browser navigation, fixing the previous popup handler that could report
+successful `noopener` opens as blocked. Builds and verification explicitly use UTF-8 for Windows.
+
+Validation: `verify.py`, `build_site.py`, browser checks of both the fetched-data template and the
+standalone build, responsive layout, FDE ordering, filters, source details and saved progress.
+
 ## 2026-11-23
 
 **The fetch block that wasted the 16 November pass is solved, and the fix is worth writing down.**

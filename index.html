@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Backprop — verified AI, ML and data science courses</title>
-<meta name="description" content="A hand-checked map of AI, machine learning and data science courses from 23 providers, plus 22 university programmes so you can filter out what your degree already covers. 125 of 166 courses are free.">
+<meta name="description" content="A hand-checked map of AI, machine learning and data science courses from 28 providers, plus 22 university programmes so you can filter out what your degree already covers. 137 of 178 courses are free.">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,7 @@
     --r:12px; --shadow:0 1px 2px rgba(14,23,38,.05),0 8px 24px -12px rgba(14,23,38,.12);
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:auto}
   body{margin:0;background:#fff;color:var(--body);font:15px/1.6 Inter,system-ui,-apple-system,sans-serif;
     -webkit-font-smoothing:antialiased}
   code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
@@ -43,7 +43,7 @@
   /* ---------- hero ---------- */
   header{background:
       radial-gradient(900px 420px at 88% -8%,rgba(91,231,169,.16),transparent 62%),
-      radial-gradient(760px 380px at 4% 0%,rgba(47,125,246,.14),transparent 58%),
+      radial-gradient(760px 380px at 4% 0%,rgba(47,137,246,.14),transparent 58%),
       var(--deep);
     color:#fff;padding:62px 0 54px}
   .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;
@@ -74,10 +74,27 @@
   .tcard b{display:block;color:var(--ink);font-size:15px;margin-bottom:5px}
   .tcard p{margin:0;font-size:12.8px;color:var(--mute);line-height:1.5}
   .tcard .n{margin-top:9px;font-size:11.5px;font-weight:700;color:var(--blue)}
+  #fde{scroll-margin-top:78px;padding-top:0}
+  .path-callout{border:1px solid #a8dec7;border-radius:var(--r);padding:24px;
+    background:linear-gradient(120deg,#edf9f3,#f2f6fe)}
+  .path-callout h2{font-size:24px}
+  .path-callout p{max-width:80ch;font-size:14px}
+  .path-callout .eyebrow{color:var(--okink);font-size:12px;font-weight:700;letter-spacing:.05em}
+  .path-stages{display:flex;flex-wrap:wrap;gap:7px;margin:17px 0}
+  .path-stages span{font-size:12px;padding:4px 9px;border:1px solid #cbded7;border-radius:6px;background:#fff}
+  .stage-note{font-size:13px;color:var(--mute);max-width:85ch;margin:0 0 12px}
+  .milestone{font-size:13px;border-left:3px solid var(--mint);padding:10px 14px;background:var(--soft);margin:12px 0 24px}
+  .verification{font-size:12px;color:var(--mute);margin-top:10px}
+  .verification summary{cursor:pointer;color:var(--okink)}
+  .verification p{margin:6px 0;max-width:85ch}
+  .path-summary{padding:16px 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--soft)}
+  .path-summary h2{font-size:20px}
+  .path-summary p{font-size:13px;margin:6px 0}
+  @media(max-width:540px){.rail .wrap{flex-wrap:wrap;gap:5px 12px}.rail #pnote{white-space:normal;width:100%;font-size:11px}}
 
   /* ---------- retired table ---------- */
   .alert{background:var(--warnbg);border:1px solid var(--warnln);border-radius:var(--r);
-    padding:16px 18px}
+    padding:16px 18px;overflow-x:auto}
   .alert h3{font-size:15.5px;color:var(--warnink);margin-bottom:5px}
   .alert p{margin:0 0 12px;font-size:13.6px;color:#6b5a28}
   .alert table{width:100%;border-collapse:collapse;font-size:13px}
@@ -88,7 +105,7 @@
 
   /* ---------- filter bar ---------- */
   .fbar{position:sticky;top:62px;z-index:30;background:rgba(255,255,255,.95);
-    backdrop-filter:blur(8px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    backdrop-filter:blur(8px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);scroll-margin-top:62px}
   .fbar .row{display:flex;align-items:center;gap:8px;height:54px;overflow-x:auto;scrollbar-width:none}
   .fbar .row::-webkit-scrollbar{display:none}
   button.btn{font:inherit;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;
@@ -113,11 +130,11 @@
   .chip i:hover{color:var(--ink)}
   .search{flex:0 0 190px;border:1px solid var(--line);border-radius:8px;padding:7px 11px;
     font:inherit;font-size:13px;min-width:140px}
-  .search:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,125,246,.12)}
+  .search:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,137,246,.12)}
 
   /* ---------- course list ---------- */
   .glist{display:flex;flex-direction:column;gap:10px}
-  .gh{display:flex;align-items:baseline;gap:10px;margin:26px 0 12px;padding-bottom:8px;
+  .gh{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:26px 0 12px;padding-bottom:8px;
     border-bottom:1px solid var(--line)}
   .gh h3{font-size:16.5px}
   .gh span{font-size:12.5px;color:var(--mute)}
@@ -198,25 +215,26 @@
     <a class="brand" href="#top"><img src="/logo.svg" alt=""><span>Backprop<i>.school</i></span></a>
     <span class="sp"></span>
     <a class="nlink hide" href="#tracks">Tracks</a>
+    <a class="nlink" href="#fde">FDE 0 &rarr; 1</a>
     <a class="nlink hide" href="#retired">Retired exams</a>
     <a class="nlink hide" href="#degree">Your degree</a>
-    <a class="nlink" href="#courses">All 166</a>
+    <a class="nlink" href="#courses">All 178</a>
   </div>
 </nav>
 
 <header id="top">
   <div class="wrap">
-    <span class="kicker">Verified by hand &middot; 23 November 2026</span>
-    <h1>Every AI course worth taking. <em>Checked this month.</em></h1>
+    <span class="kicker">FDE path added &middot; 3 December 2026</span>
+    <h1>Every AI course worth taking. <em>Find your next step.</em></h1>
     <p class="lede">Most AI learning roadmaps still send people to exams that no longer exist. This one does not.
-      166 courses across 23 providers, each with its real cost, its current exam code, and an honest note on
-      whether it is worth your time. 125 of them are free. Then tell it which degree you are on, and it removes
+      178 courses across 28 providers, each with its real cost, its current exam code, and an honest note on
+      whether it is worth your time. 137 of them are free. Then tell it which degree you are on, and it removes
       what you are already being taught.</p>
     <div class="stats">
-      <div><b>166</b><span>courses checked</span></div>
-      <div><b>125</b><span>completely free</span></div>
-      <div><b>72</b><span>award a certificate</span></div>
-      <div><b>23</b><span>providers</span></div>
+      <div><b>178</b><span>courses checked</span></div>
+      <div><b>137</b><span>free learning access</span></div>
+      <div><b>79</b><span>award a certificate</span></div>
+      <div><b>28</b><span>providers</span></div>
       <div><b>22</b><span>degrees mapped</span></div>
       <div><b>5</b><span>retired exams flagged</span></div>
     </div>
@@ -232,6 +250,25 @@
         split follows what employers ask for, which is why AI Engineer and Research share so little.</p>
     </div>
     <div class="tracks" id="trackgrid"></div>
+  </div>
+</section>
+
+<section id="fde">
+  <div class="wrap">
+    <div class="path-callout">
+      <span class="eyebrow">NEW LEARNING PATH &middot; 0 TO 1</span>
+      <h2>Forward Deployed Engineer</h2>
+      <p>Start with no coding background and work toward your first customer solution. Follow 12 courses,
+        tutorials and lectures in order, with a concrete deliverable at every stage.</p>
+      <div class="path-stages" aria-label="Learning path stages">
+        <span>0. Code &amp; tools</span><span>1. Customer discovery</span><span>2. Data &amp; APIs</span>
+        <span>3. Web &amp; containers</span><span>4. AI &amp; evaluation</span>
+        <span>5. Deployment depth (optional)</span><span>6. Handoff</span>
+      </div>
+      <p>Free learning materials. Some projects use paid cloud services or model APIs. Certificate conditions
+        are listed per course. This is a suggested learning sequence, with no fixed completion deadline.</p>
+      <button class="btn on" id="start-fde">Explore the FDE path &rarr;</button>
+    </div>
   </div>
 </section>
 
@@ -267,7 +304,7 @@
 <div class="fbar" id="courses">
   <div class="wrap row">
     <button class="btn pill" id="togg" aria-expanded="false">Filters</button>
-    <input class="search" id="q" type="search" placeholder="Search 166 courses" aria-label="Search courses">
+    <input class="search" id="q" type="search" placeholder="Search 178 courses" aria-label="Search courses">
     <span id="chips" style="display:flex;gap:6px"></span>
     <span class="sp" style="flex:1"></span>
     <button class="btn" id="copydone">Copy done</button>
@@ -301,11 +338,11 @@
 
 <footer>
   <div class="wrap">
-    <p><b>How this list is maintained.</b> Every entry was checked against the provider's own pages on
-      12 November 2026: the cost, the hours, whether a certificate is awarded, and for certifications the live
-      exam code. The certification entries, meaning their exam codes, prices and free-tier claims, were re-read
-      on 23 November 2026. Where a provider's own marketing disagreed with its terms, the terms won.</p>
-    <p><b>Nothing here is an affiliate link.</b> 125 of the 166 courses are free, which makes most of this list
+    <p><b>How this list is maintained.</b> The original catalogue was checked on 12 November 2026,
+      with a certification review on 23 November. The 12 new FDE resources were checked against their
+      official pages on 3 December 2026; open their source details for prerequisites and certificate conditions.
+      This addition does not re-verify the rest of the catalogue. Where marketing disagrees with terms, the terms win.</p>
+    <p><b>Nothing here is an affiliate link.</b> 137 of the 178 courses are free, which makes most of this list
       worth nothing in commission. That is rather the point: the ranking is not for sale.</p>
     <p><b>University module lists</b> were read off each institution's own course pages where marked verified.
       Where a programme is marked unverified, it exists and the subject coverage is an informed estimate rather
@@ -321,7 +358,7 @@
 
 <div class="rail">
   <div class="wrap">
-    <b id="pdone">0 / 133</b>
+    <b id="pdone">0 / 178</b>
     <span class="bar"><i id="pbar"></i></span>
     <span id="pnote">Tick courses as you finish them. Progress saves in this browser.</span>
   </div>
@@ -353,11 +390,13 @@ async function boot(){
   }
   const n=D.courses.length;
   document.title="Backprop — "+n+" verified AI, ML and data science courses";
+  const requested=new URLSearchParams(location.search).get("track");
+  if(requested && Object.hasOwn(D.tracks,requested)) track=requested;
 
   document.getElementById("trackgrid").innerHTML=Object.entries(D.tracks).map(([k,v])=>{
     const c=D.courses.filter(x=>x.tracks.includes(k));
     const f=c.filter(x=>FREE.includes(x.cost)).length;
-    return `<button class="tcard" data-tr="${k}"><b>${esc(v.name)}</b><p>${esc(v.blurb)}</p>
+    return `<button class="tcard${track===k?" on":""}" data-tr="${k}" aria-pressed="${track===k}"><b>${esc(v.name)}</b><p>${esc(v.blurb)}</p>
       <span class="n">${c.length} courses &middot; ${f} free</span></button>`;}).join("");
 
   document.getElementById("retiredrows").innerHTML=D.retired.map(r=>
@@ -428,7 +467,8 @@ function visible(){
     if(cost==="todo" && done[c.id]) return false;
     if(cost==="gap" && covers().includes(c.topic)) return false;
     if(q){
-      const h=(c.name+" "+c.why+" "+D.platforms[c.platform].name+" "+D.topics[c.topic]).toLowerCase();
+      const h=(c.name+" "+c.why+" "+D.platforms[c.platform].name+" "+D.topics[c.topic]+" "+
+        c.tracks.map(k=>D.tracks[k].name+" "+k).join(" ")).toLowerCase();
       if(!h.includes(q)) return false;
     }
     return true;
@@ -443,24 +483,44 @@ function costTag(k){
 
 function render(){
   const vis=visible();
+  const path=D.tracks[track]?.stages;
   const byTopic={};
   vis.forEach(c=>{ (byTopic[c.topic]=byTopic[c.topic]||[]).push(c); });
   const order=Object.keys(D.topics).filter(k=>byTopic[k]);
 
-  document.getElementById("list").innerHTML = vis.length ? order.map(k=>{
+  const catalogue = vis.length ? order.map(k=>{
     const items=byTopic[k].slice().sort((a,b)=>(b.core-a.core)||a.name.localeCompare(b.name));
     const f=items.filter(x=>FREE.includes(x.cost)).length;
     return `<div class="gh"><h3>${esc(D.topics[k])}</h3>
         <span>${items.length} course${items.length>1?"s":""} &middot; ${f} free</span></div>
       <div class="glist">${items.map(card).join("")}</div>`;
   }).join("") : '<div class="empty"><b>Nothing matches those filters.</b><br>Try clearing one of them.</div>';
+  if(path){
+    const byId=new Map(vis.map(c=>[c.id,c]));
+    const courses=D.courses.filter(c=>c.tracks.includes(track));
+    const completed=courses.filter(c=>done[c.id]).length;
+    document.getElementById("list").innerHTML=`<div class="path-summary">
+      <h2>Forward Deployed Engineer: 0 to 1</h2>
+      <p>${completed} / ${courses.length} resources complete &middot; ${vis.length} shown with current filters</p>
+      <p>Follow the stages in order. Milestones are suggested portfolio work by Backprop, separate from provider assessments.</p>
+      <p>Checked 3 December 2026. All learning materials are free; project infrastructure and optional credentials may cost extra.</p>
+      </div>`+(vis.length ? path.map((stage,i)=>{
+        const items=stage.courses.map(id=>byId.get(id)).filter(Boolean);
+        if(!items.length) return "";
+        const count=stage.courses.filter(id=>done[id]).length;
+        return `<div class="gh"><h3>${i}. ${esc(stage.name)}</h3><span>${count} / ${stage.courses.length}${stage.optional?" &middot; optional":""}</span></div>
+          <p class="stage-note">${esc(stage.intro)}</p><div class="glist">${items.map(card).join("")}</div>
+          <p class="milestone"><b>Build before moving on:</b> ${esc(stage.deliverable)}</p>`;
+      }).join("") : '<div class="empty"><b>No path courses match these filters.</b><br>Clear a filter to see the learning sequence.</div>');
+  }else document.getElementById("list").innerHTML=catalogue;
 
-  const total=D.courses.length, d=D.courses.filter(c=>done[c.id]).length;
+  const progressCourses=path ? D.courses.filter(c=>c.tracks.includes(track)) : D.courses;
+  const total=progressCourses.length, d=progressCourses.filter(c=>done[c.id]).length;
   document.getElementById("pdone").textContent=d+" / "+total;
   document.getElementById("pbar").style.width=(d/total*100)+"%";
   document.getElementById("pnote").textContent = d===0
-    ? "Tick courses as you finish them. Progress saves in this browser."
-    : Math.round(d/total*100)+"% complete. "+vis.length+" courses shown.";
+    ? (path?"FDE path. ":"")+"Tick courses as you finish them. Progress saves in this browser."
+    : (path?"FDE path: ":"")+Math.round(d/total*100)+"% complete. "+vis.length+" courses shown.";
 
   const ch=[];
   if(track!=="all") ch.push(["tr",D.tracks[track].name]);
@@ -490,9 +550,15 @@ function card(c){
         ${c.cert?'<span class="t t-cert">CERTIFICATE</span>':""}
         ${cov?'<span class="t t-cov">YOUR DEGREE COVERS THIS</span>':""}
         <span class="hrs">${esc(c.hours)}</span>
+        ${c.resource_type?`<span class="t t-lvl">${esc(c.resource_type)}</span>`:""}
       </div>
       <div class="url"><code>${esc(c.url.replace(/^https?:\/\//,""))}</code>
         <button class="mini" data-cp="${esc(c.url)}">Copy link</button></div>
+      ${c.verified_on?`<details class="verification"><summary>Source checked ${esc(c.verified_on)} &middot; access &amp; prerequisites</summary>
+        <p><b>Before you start:</b> ${esc(c.prerequisites)}</p>
+        <p><b>Cost:</b> ${esc(c.cost_note)}</p><p><b>Certificate:</b> ${esc(c.certificate_note)}</p>
+        <p><b>Official sources:</b> ${c.sources.map((url,i)=>`<a href="${esc(url)}">${i===0?"Course page":"Supporting details"}</a>`).join(" &middot; ")}</p>
+        </details>`:""}
     </div></div>`;
 }
 
@@ -506,18 +572,29 @@ function setGroup(sel,attr,val,fn){
   fn(val); render();
 }
 
+function selectTrack(value){
+  track=value;
+  document.querySelectorAll("[data-tr]").forEach(b=>{
+    b.classList.toggle("on",b.dataset.tr===track);
+    b.setAttribute("aria-pressed",String(b.dataset.tr===track));
+  });
+  const url=new URL(location.href);
+  track==="all" ? url.searchParams.delete("track") : url.searchParams.set("track",track);
+  history.replaceState(null,"",url);
+}
+
+document.getElementById("start-fde").onclick=()=>{
+  document.getElementById("clear").onclick();
+  panel.classList.add("hidden"); togg.setAttribute("aria-expanded","false");
+  selectTrack("fde"); render();
+  document.getElementById("courses").scrollIntoView({block:"start"});
+};
+
 document.addEventListener("click",async e=>{
   const cp=e.target.closest("[data-cp]");
   if(cp){ e.preventDefault();
     try{ await navigator.clipboard.writeText(cp.dataset.cp); toast("Link copied"); }
     catch(err){ toast("Select the address and copy it"); } return; }
-
-  const a=e.target.closest("a[href^='http']");
-  if(a){ let w=null; try{ w=window.open(a.href,"_blank","noopener"); }catch(err){}
-    if(!w){ e.preventDefault();
-      try{ await navigator.clipboard.writeText(a.href); toast("Opening blocked here. Link copied, paste in a new tab"); }
-      catch(err){ toast("Copy the address shown under the course"); } }
-    return; }
 
   const ct=e.target.closest("[data-ct]");
   if(ct){ country=ct.dataset.ct; renderUni(); return; }
@@ -528,8 +605,7 @@ document.addEventListener("click",async e=>{
     renderUni(); render(); return; }
 
   const tr=e.target.closest("[data-tr]");
-  if(tr){ const k=tr.dataset.tr; track = track===k ? "all" : k;
-    document.querySelectorAll("[data-tr]").forEach(x=>x.classList.toggle("on",x.dataset.tr===track));
+  if(tr){ const k=tr.dataset.tr; selectTrack(track===k ? "all" : k);
     render(); document.getElementById("courses").scrollIntoView({block:"start"}); return; }
 
   const bc=e.target.closest("[data-c]"); if(bc) return setGroup("[data-c]","c",bc.dataset.c,v=>cost=v);
@@ -539,7 +615,7 @@ document.addEventListener("click",async e=>{
 
   const x=e.target.closest("[data-x]");
   if(x){ const k=x.dataset.x;
-    if(k==="tr"){ track="all"; document.querySelectorAll("[data-tr]").forEach(b=>b.classList.remove("on")); }
+    if(k==="tr") selectTrack("all");
     if(k==="u"){ uni=null; try{ localStorage.removeItem("backprop.uni"); }catch(err){} renderUni(); }
     if(k==="c")  setGroup("[data-c]","c","all",v=>cost=v);
     if(k==="l")  setGroup("[data-l]","l","all",v=>level=v);
@@ -558,7 +634,8 @@ let qt; document.getElementById("q").addEventListener("input",e=>{
   clearTimeout(qt); qt=setTimeout(()=>{ q=e.target.value.trim().toLowerCase(); render(); },140); });
 
 document.getElementById("clear").onclick=()=>{
-  track=cost=level=topic=plat="all"; q=""; document.getElementById("q").value="";
+  clearTimeout(qt);
+  selectTrack("all"); cost=level=topic=plat="all"; q=""; document.getElementById("q").value="";
   uni=null; country="all"; try{ localStorage.removeItem("backprop.uni"); }catch(e){} renderUni();
   document.querySelectorAll("[data-tr]").forEach(b=>b.classList.remove("on"));
   [["[data-c]","c"],["[data-l]","l"],["[data-t]","t"],["[data-p]","p"]].forEach(([s,a])=>
