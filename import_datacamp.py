@@ -137,7 +137,8 @@ def merge(data, snapshot):
         "access_note": "Subscription courses may offer a free first chapter. AI Tutor access can require credits. Courses marked free are listed as free in DataCamp's catalogue; external tools or services may cost extra.",
         "certificate_note": "Complete the course to earn a statement of accomplishment. This is a course completion award, separate from DataCamp's professional certification exams. Check your plan's certificate access.",
     }
-    data["updated"] = snapshot["checked_on"]
+    # Replaying an older provider snapshot must not roll back later catalogue work.
+    data["updated"] = max(data.get("updated", ""), snapshot["checked_on"])
     return data
 
 

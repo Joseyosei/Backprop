@@ -30,7 +30,7 @@ for c in d["courses"]:
         problems.append(f"{tag}: unknown cost {c['cost']}")
     if not re.match(r"^https://", c["url"]):
         problems.append(f"{tag}: url is not https: {c['url']}")
-    if c["level"] not in ("beginner", "intermediate", "advanced") and not (c.get("catalog") == "datacamp" and c["level"] == "unspecified"):
+    if c["level"] not in ("beginner", "intermediate", "advanced", "unspecified"):
         problems.append(f"{tag}: bad level {c['level']}")
     if not isinstance(c.get("tracks"), list) or (not c["tracks"] and c.get("catalog") != "datacamp"):
         problems.append(f"{tag}: missing tracks")
@@ -39,10 +39,10 @@ for c in d["courses"]:
     for track in c['tracks']:
         if track not in d['tracks']:
             problems.append(f"{tag}: unknown track {track}")
-    if 'fde' in c['tracks']:
+    if 'fde' in c['tracks'] or c.get('verified_on') or any(d['tracks'].get(t, {}).get('featured') for t in c['tracks']):
         for field in ('verified_on', 'sources', 'prerequisites', 'cost_note', 'certificate_note', 'resource_type'):
             if not c.get(field):
-                problems.append(f"{tag}: missing FDE source detail {field}")
+                problems.append(f"{tag}: missing source detail {field}")
         try:
             date.fromisoformat(c.get('verified_on', ''))
         except ValueError:

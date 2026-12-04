@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "platforms": {
   "dc": {
    "name": "DataCamp",
@@ -112,6 +112,46 @@
   "yc": {
    "name": "Y Combinator",
    "kind": "free"
+  },
+  "apple": {
+   "name": "Apple",
+   "kind": "free"
+  },
+  "expo": {
+   "name": "Expo",
+   "kind": "free"
+  },
+  "odin": {
+   "name": "The Odin Project",
+   "kind": "free"
+  },
+  "django": {
+   "name": "Django",
+   "kind": "free"
+  },
+  "spring": {
+   "name": "Spring",
+   "kind": "free"
+  },
+  "mdn": {
+   "name": "MDN / Mozilla",
+   "kind": "free"
+  },
+  "designgurus": {
+   "name": "Design Gurus",
+   "kind": "paid"
+  },
+  "portswigger": {
+   "name": "PortSwigger",
+   "kind": "free"
+  },
+  "lf": {
+   "name": "Linux Foundation",
+   "kind": "mixed"
+  },
+  "cisco": {
+   "name": "Cisco Networking Academy",
+   "kind": "mixed"
   }
  },
  "topics": {
@@ -151,7 +191,12 @@
   "management": "Data management",
   "other": "Other data skills",
   "leadership": "Leadership",
-  "cleaning": "Importing and cleaning data"
+  "cleaning": "Importing and cleaning data",
+  "mobile": "Mobile apps: iOS & Android",
+  "backend": "Backend development",
+  "frontend": "Frontend development",
+  "architecture": "System architecture & design",
+  "cybersecurity": "Security & cybersecurity"
  },
  "tracks": {
   "aie": {
@@ -253,6 +298,36 @@
      "deliverable": "Deliver a demo, setup guide, architecture diagram, runbook and measured case study. Ask a new user to follow the documentation without your help."
     }
    ]
+  },
+  "mobile": {
+   "name": "Mobile apps: iOS & Android",
+   "blurb": "Build native apps with SwiftUI and Kotlin, or use Flutter and React Native across platforms.",
+   "guidance": "Start with Android Basics or Flutter if you are new to coding. Apple tutorials assume Swift knowledge; Stanford adds deeper iOS practice.",
+   "featured": true
+  },
+  "backend": {
+   "name": "Backend development",
+   "blurb": "Build APIs, work with databases and learn server development with Python, Node.js, Java and C#.",
+   "guidance": "Choose one language and framework first. Read each prerequisite before starting; these resources range from a short REST tutorial to full project courses.",
+   "featured": true
+  },
+  "frontend": {
+   "name": "Frontend development",
+   "blurb": "Learn HTML, CSS and JavaScript, then build interactive interfaces with React and Next.js.",
+   "guidance": "Begin with MDN, HTML and CSS. Add JavaScript before React, then use Next.js or Full Stack Open to connect interfaces to real data.",
+   "featured": true
+  },
+  "architecture": {
+   "name": "System architecture & design",
+   "blurb": "Study reliability, distributed systems, database internals and practical system design.",
+   "guidance": "Azure provides a beginner introduction. MIT and CMU assume substantial computing experience. The interview course is a paid option.",
+   "featured": true
+  },
+  "cybersecurity": {
+   "name": "Security & cybersecurity",
+   "blurb": "Start with security and networks, then practise secure coding, identity and web application security.",
+   "guidance": "Start with CS50 or Cisco, then learn networking and identity. Developers can continue with secure software design and the Academy practice labs.",
+   "featured": true
   }
  },
  "costs": {
@@ -2604,13 +2679,26 @@
    "core": true,
    "cert": false,
    "url": "https://react.dev/learn",
-   "why": "Free and official. Components, state, hooks and effects, with an interactive tic-tac-toe build. You need a front end to make any AI project demoable, and a bare Streamlit app no longer impresses anyone.",
+   "why": "Learn components, JSX, events and state, then share data between components. The official interactive examples introduce the building blocks of React interfaces.",
    "phase": 0,
    "level": "beginner",
    "tracks": [
     "prod",
-    "new"
-   ]
+    "new",
+    "frontend"
+   ],
+   "verified_on": "2026-12-04",
+   "sources": [
+    "https://react.dev/learn"
+   ],
+   "certificate_note": "No completion certificate is advertised on the linked course page.",
+   "cost_note": "Official learning materials are free. Any separately used hosting or cloud services have their own terms.",
+   "technologies": [
+    "React",
+    "JavaScript"
+   ],
+   "resource_type": "Interactive tutorial",
+   "prerequisites": "Backprop recommends HTML, CSS and JavaScript fundamentals; the guide links to JavaScript references for unfamiliar syntax."
   },
   {
    "id": "n28",
@@ -2622,12 +2710,26 @@
    "core": true,
    "cert": false,
    "url": "https://nextjs.org/learn",
-   "why": "Free and official. The React framework most AI products ship on, with routing, server rendering and data fetching. Deploys to Vercel in one step, which is how most AI side projects reach the web.",
+   "why": "Build a dashboard with routing, a database and data fetching. Continue through rendering, streaming, pagination, form validation and authentication in the App Router course.",
    "phase": 0,
    "level": "intermediate",
    "tracks": [
-    "prod"
-   ]
+    "prod",
+    "frontend"
+   ],
+   "verified_on": "2026-12-04",
+   "sources": [
+    "https://nextjs.org/learn"
+   ],
+   "certificate_note": "No completion certificate is advertised on the linked course page.",
+   "cost_note": "Official learning materials are free. Any separately used hosting or cloud services have their own terms.",
+   "technologies": [
+    "Next.js",
+    "React",
+    "JavaScript"
+   ],
+   "resource_type": "Project course",
+   "prerequisites": "The site provides React Foundations before the App Router course. Backprop recommends JavaScript and React familiarity."
   },
   {
    "id": "n29",
@@ -3594,7 +3696,8 @@
    "tracks": [
     "fde",
     "prod",
-    "aie"
+    "aie",
+    "backend"
    ],
    "resource_type": "Tutorial",
    "prerequisites": "Python basics; review the linked Python types and async introductions as needed.",
@@ -3619,7 +3722,9 @@
    "level": "intermediate",
    "tracks": [
     "fde",
-    "prod"
+    "prod",
+    "backend",
+    "frontend"
    ],
    "resource_type": "Course",
    "prerequisites": "Good programming skills, basic web and database knowledge, and Git. The provider suggests 100-200 hours of programming practice first.",
@@ -22673,6 +22778,782 @@
    "provider_topics": [
     "Cloud"
    ]
+  },
+  {
+   "id": "mobile-apple",
+   "name": "Apple App Dev Tutorials: SwiftUI and UIKit",
+   "platform": "apple",
+   "topic": "mobile",
+   "cost": "free",
+   "hours": "16 hr 40 min (whole collection)",
+   "core": false,
+   "cert": false,
+   "url": "https://developer.apple.com/tutorials/app-dev-training",
+   "why": "Build meeting and reminder apps while learning views, navigation, state and persistence. Later tutorials add networking and tests; the collection also includes macOS material.",
+   "level": "unspecified",
+   "tracks": [
+    "mobile"
+   ],
+   "technologies": [
+    "iOS",
+    "Swift",
+    "SwiftUI",
+    "UIKit",
+    "Xcode"
+   ],
+   "verified_on": "2026-12-04",
+   "sources": [
+    "https://developer.apple.com/tutorials/app-dev-training",
+    "https://developer.apple.com/tutorials/app-dev-training/getting-started-with-scrumdinger"
+   ],
+   "prerequisites": "The SwiftUI module is for experienced developers new to SwiftUI; review Swift syntax and closures first. Xcode is used in the tutorials.",
+   "cost_note": "Learning materials are freely accessible on the linked official site.",
+   "certificate_note": "No completion certificate was verified on the linked public course page.",
+   "resource_type": "Tutorial collection"
+  },
+  {
+   "id": "mobile-stanford",
+   "name": "Stanford CS193p: Developing Apps for iOS (2025)",
+   "platform": "un",
+   "topic": "mobile",
+   "cost": "free",
+   "hours": "Self-paced; total not specified",
+   "core": false,
+   "cert": false,
+   "url": "https://cs193p.stanford.edu/",
+   "why": "Study SwiftUI through Stanford lectures, demo code and homework. This is the 2025 public course archive, so some interfaces and tools differ from newer Apple releases.",
+   "level": "unspecified",
+   "tracks": [
+    "mobile"
+   ],
+   "technologies": [
+    "iOS",
+    "Swift",
+    "SwiftUI"
+   ],
+   "verified_on": "2026-12-04",
+   "sources": [
+    "https://cs193p.stanford.edu/",
+    "https://cs193p.stanford.edu/about-cs193p"
+   ],
+   "prerequisites": "The public overview does not specify a formal prerequisite. Work through the homework alongside the lectures; prior programming practice is recommended by Backprop.",
+   "cost_note": "Public videos and course materials are free to access. Stanford grading, office hours and student support are not included.",
+   "certificate_note": "The public archive does not offer Stanford grading or a verified completion credential.",
+   "resource_type": "University course archive"
+  },
+  {
+   "id": "mobile-android-basics",
+   "name": "Android Basics with Compose",
+   "platform": "gg",
+   "topic": "mobile",
+   "cost": "free",
+   "hours": "Self-paced; total not specified",
+   "core": false,
+   "cert": false,
+   "url": "https://developer.android.com/courses/android-basics-compose/course",
+   "why": "Learn Kotlin and build Android interfaces with Jetpack Compose. Practise app state, layouts and testing through guided exercises and app projects.",
+   "level": "beginner",
+   "tracks": [
+    "mobile"
+   ],
+   "technologies": [
+    "Android",
+    "Kotlin",
+    "Jetpack Compose"
+   ],
+   "verified_on": "2026-12-04",
+   "sources": [
+    "https://developer.android.com/courses/android-basics-compose/course"
+   ],
+   "prerequisites": "No programming experience required. Basic computer and maths skills, plus a computer that can run Android Studio; an Android device is optional.",
+   "cost_note": "Learning materials are freely accessible on the linked official site.",
+   "certificate_note": "No completion certificate was verified on the linked public course page.",
+   "resource_type": "Course"
+  },
+  {
+   "id": "mobile-compose",
+   "name": "Jetpack Compose for Android Developers",
+   "platform": "gg",
+   "topic": "mobile",
+   "cost": "free",
+   "hours": "Self-paced; total not specified",
+   "core": false,
+   "cert": false,
+   "url": "https://developer.android.com/courses/jetpack-compose/course",
+   "why": "Move from Compose essentials into layouts, themes, animation and app architecture. Continue with accessibility, testing and performance pathways for Android interfaces.",
+   "level": "unspecified",
+   "tracks": [
+    "mobile"
+   ],
+   "technologies": [
+    "Android",
+    "Kotlin",
+    "Jetpack Compose"
+   ],
+   "verified_on": "2026-12-04",
+   "sources": [
+    "https://developer.android.com/courses/jetpack-compose/course"
+   ],
+   "prerequisites": "Designed for Android developers. Prior Android development experience is expected.",
+   "cost_note": "Learning materials are freely accessible on the linked official site.",
+   "certificate_note": "No completion certificate was verified on the linked public course page.",
+   "resource_type": "Course pathways"
+  },
+  {
+   "id": "mobile-flutter",
+   "name": "Flutter learning pathway",
+   "platform": "gg",
+   "topic": "mobile",
+   "cost": "free",
+   "hours": "Self-paced; total not specified",
+   "core": false,
+   "cert": false,
+   "url": "https://docs.flutter.dev/learn/pathway",
+   "why": "Set up Flutter, learn Dart and build apps with widgets and state. Continue into HTTP requests, navigation and adaptive layouts for development across platforms.",
+   "level": "beginner",
+   "tracks": [
+    "mobile"
+   ],
+   "technologies": [
+    "iOS",
+    "Android",
+    "Flutter",
+    "Dart"
+   ],
+   "verified_on": "2026-12-04",
+   "sources": [
+    "https://docs.flutter.dev/learn/pathway"
+   ],
+   "prerequisites": "The pathway starts with environment setup and a Dart tutorial; select the setup instructions for your development platform.",
+   "cost_note": "Learning materials are freely accessible on the linked official site.",
+   "certificate_note": "No completion certificate was verified on the linked public course page.",
+   "resource_type": "Learning pathway"
+  },
+  {
+   "id": "mobile-expo",
+   "name": "Using React Native and Expo: build StickerSmash",
+   "platform": "expo",
+   "topic": "mobile",
+   "cost": "free",
+   "hours": "Up to 2 hours",
+   "core": false,
+   "cert": false,
+   "url": "https://docs.expo.dev/tutorial/introduction/",
+   "why": "Build one app for iOS, Android and the web. Add navigation, image selection, an emoji picker, gestures and screenshots using React Native and Expo.",
+   "level": "beginner",
+   "tracks": [
+    "mobile"
+   ],
+   "technologies": [
+    "iOS",
+    "Android",
+    "React Native",
+    "Expo",
+    "TypeScript"
+   ],
+   "verified_on": "2026-12-04",
+   "sources": [
+    "https://docs.expo.dev/tutorial/introduction/"
+   ],
+   "prerequisites": "Follow the linked environment and first-app setup. Backprop recommends JavaScript and React familiarity for the coding tutorial.",
+   "cost_note": "Learning materials are freely accessible on the linked official site.",
+   "certificate_note": "No completion certificate was verified on the linked public course page.",
+   "resource_type": "Project tutorial"
+  },
+  {
+   "id": "backend-cs50web",
+   "name": "CS50 Web Programming with Python and JavaScript",
+   "platform": "hv",
+   "topic": "backend",
+   "cost": "freecert",
+   "hours": "9 weeks of material",
+   "core": false,
+   "cert": true,
+   "url": "https://cs50.harvard.edu/web/",
+   "why": "Build database-backed web applications with Python, JavaScript and SQL. Projects develop Django and React skills alongside APIs, testing, scalability and security.",
+   "level": "unspecified",
+   "tracks": [
+    "backend"
+   ],
+   "technologies": [
+    "Python",
+    "Django",
+    "JavaScript",
+    "SQL",
+    "React"
+   ],
+   "verified_on": "2026-12-04",
+   "sources": [
+    "https://cs50.harvard.edu/web/",
+    "https://cs50.harvard.edu/web/certificate/"
+   ],
+   "prerequisites": "CS50x or prior programming experience in any language.",
+   "cost_note": "OpenCourseWare is free. A free CS50 certificate is available after qualifying submissions; the separate edX verified certificate is optional and paid.",
+   "certificate_note": "Earn at least 70% on every project, including the final project, for the free CS50 certificate.",
+   "resource_type": "Course",
+   "certificate_type": "CS50 completion certificate"
+  },
+  {
+   "id": "backend-odin-node",
+   "name": "The Odin Project: NodeJS",
+   "platform": "odin",
+   "topic": "backend",
+   "cost": "free",
+   "hours": "Self-paced; total not specified",
+   "core": false,
+   "cert": false,
+   "url": "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+   "why": "Build Express applications and APIs with PostgreSQL, authentication and tests. Apply the lessons in projects such as an inventory app, file uploader and blog API.",
+   "level": "unspecified",
+   "tracks": [
+    "backend"
+   ],
+   "technologies": [
+    "JavaScript",
+    "Node.js",
+    "Express",
+    "PostgreSQL",
+    "Prisma"
+   ],
+   "verified_on": "2026-12-04",
+   "sources": [
+    "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    "https://www.theodinproject.com/"
+   ],
+   "prerequisites": "Part of the Full Stack JavaScript curriculum. Complete its preceding JavaScript foundations or review equivalent skills first.",
+   "cost_note": "Learning materials are freely accessible on the linked official site.",
+   "certificate_note": "No completion certificate was verified on the linked public course page.",
+   "resource_type": "Course"
+  },
+  {
+   "id": "backend-django",
+   "name": "Django: writing your first app",
+   "platform": "django",
+   "topic": "backend",
+   "cost": "free",
+   "hours": "Self-paced; total not specified",
+   "core": false,
+   "cert": false,
+   "url": "https://docs.djangoproject.com/en/stable/intro/tutorial01/",
+   "why": "Create a polls application with a public voting interface and an administration site. Start with project setup, URL routing and views in the official Django tutorial.",
+   "level": "unspecified",
+   "tracks": [
+    "backend"
+   ],
+   "technologies": [
+    "Python",
+    "Django"
+   ],
+   "verified_on": "2026-12-04",
+   "sources": [
+    "https://docs.djangoproject.com/en/stable/intro/tutorial01/"
+   ],
+   "prerequisites": "Use the Python and Django versions specified by the current tutorial. Backprop recommends basic Python before starting.",
+   "cost_note": "Learning materials are freely accessible on the linked official site.",
+   "certificate_note": "No completion certificate was verified on the linked public course page.",
+   "resource_type": "Tutorial series"
+  },
+  {
+   "id": "backend-spring",
+   "name": "Spring: Building a RESTful Web Service",
+   "platform": "spring",
+   "topic": "backend",
+   "cost": "free",
+   "hours": "About 15 minutes",
+   "core": false,
+   "cert": false,
+   "url": "https://spring.io/guides/gs/rest-service",
+   "why": "Create a Spring Boot HTTP endpoint that returns a JSON greeting. A short practical introduction to request handling and REST controllers in the Java ecosystem.",
+   "level": "unspecified",
+   "tracks": [
+    "backend"
+   ],
+   "technologies": [
+    "Java",
+    "Spring Boot",
+    "REST APIs"
+   ],
+   "verified_on": "2026-12-04",
+   "sources": [
+    "https://spring.io/guides/gs/rest-service"
+   ],
+   "prerequisites": "JDK 17 or later and Gradle 7.5+ or Maven 3.5+. Backprop recommends Java familiarity.",
+   "cost_note": "Learning materials are freely accessible on the linked official site.",
+   "certificate_note": "No completion certificate was verified on the linked public course page.",
+   "resource_type": "Guided tutorial"
+  },
+  {
+   "id": "backend-aspnet",
+   "name": "Build web apps with ASP.NET Core for beginners",
+   "platform": "ms",
+   "topic": "backend",
+   "cost": "free",
+   "hours": "Self-paced; 5 modules",
+   "core": false,
+   "cert": false,
+   "url": "https://learn.microsoft.com/en-us/training/paths/aspnet-core-web-app/",
+   "why": "Use C# and ASP.NET Core to build web interfaces and controller-based CRUD APIs. The learning path also introduces development tools and web accessibility.",
+   "level": "beginner",
+   "tracks": [
+    "backend"
+   ],
+   "technologies": [
+    "C#",
+    "ASP.NET Core",
+    ".NET",
+    "REST APIs"
+   ],
+   "verified_on": "2026-12-04",
+   "sources": [
+    "https://learn.microsoft.com/en-us/training/paths/aspnet-core-web-app/"
+   ],
+   "prerequisites": "Install the .NET SDK as directed by the learning path.",
+   "cost_note": "Microsoft Learn reading and training are free; any separately provisioned cloud resources may incur charges.",
+   "certificate_note": "Learning-path completion is not a Microsoft professional certification.",
+   "resource_type": "Learning path"
+  },
+  {
+   "id": "frontend-mdn",
+   "name": "MDN Learn web development",
+   "platform": "mdn",
+   "topic": "frontend",
+   "cost": "free",
+   "hours": "Self-paced; total not specified",
+   "core": false,
+   "cert": false,
+   "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+   "why": "Follow a frontend curriculum from first setup through HTML, CSS and JavaScript. Core material also covers accessibility and the working habits needed to build for the web.",
+   "level": "beginner",
+   "tracks": [
+    "frontend"
+   ],
+   "technologies": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Accessibility"
+   ],
+   "verified_on": "2026-12-04",
+   "sources": [
+    "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+   ],
+   "prerequisites": "Start with the getting-started modules if you have no web development experience.",
+   "cost_note": "Learning materials are freely accessible on the linked official site.",
+   "certificate_note": "No completion certificate was verified on the linked public course page.",
+   "resource_type": "Curriculum"
+  },
+  {
+   "id": "frontend-html",
+   "name": "web.dev Learn HTML",
+   "platform": "gg",
+   "topic": "frontend",
+   "cost": "free",
+   "hours": "Self-paced; total not specified",
+   "core": false,
+   "cert": false,
+   "url": "https://web.dev/learn/html",
+   "why": "Learn document structure, semantic elements, links, forms and media. Use the course to build the markup foundation for accessible, understandable web pages.",
+   "level": "unspecified",
+   "tracks": [
+    "frontend"
+   ],
+   "technologies": [
+    "HTML",
+    "Accessibility"
+   ],
+   "verified_on": "2026-12-04",
+   "sources": [
+    "https://web.dev/learn/html"
+   ],
+   "prerequisites": "No formal prerequisite is specified on the course overview.",
+   "cost_note": "Learning materials are freely accessible on the linked official site.",
+   "certificate_note": "No completion certificate was verified on the linked public course page.",
+   "resource_type": "Course"
+  },
+  {
+   "id": "frontend-css",
+   "name": "web.dev Learn CSS",
+   "platform": "gg",
+   "topic": "frontend",
+   "cost": "free",
+   "hours": "Self-paced; total not specified",
+   "core": false,
+   "cert": false,
+   "url": "https://web.dev/learn/css",
+   "why": "Study the box model, selectors, cascade, specificity and inheritance before moving into layout and visual styling. Build a reusable understanding of how CSS rules interact.",
+   "level": "unspecified",
+   "tracks": [
+    "frontend"
+   ],
+   "technologies": [
+    "CSS"
+   ],
+   "verified_on": "2026-12-04",
+   "sources": [
+    "https://web.dev/learn/css"
+   ],
+   "prerequisites": "Backprop recommends basic HTML; no formal prerequisite is specified on the course overview.",
+   "cost_note": "Learning materials are freely accessible on the linked official site.",
+   "certificate_note": "No completion certificate was verified on the linked public course page.",
+   "resource_type": "Course"
+  },
+  {
+   "id": "frontend-javascript",
+   "name": "web.dev Learn JavaScript",
+   "platform": "gg",
+   "topic": "frontend",
+   "cost": "free",
+   "hours": "Self-paced; total not specified",
+   "core": false,
+   "cert": false,
+   "url": "https://web.dev/learn/javascript",
+   "why": "Learn JavaScript data types, variables, operators, control flow and functions. Build the language foundations used by interactive websites and frontend frameworks.",
+   "level": "unspecified",
+   "tracks": [
+    "frontend"
+   ],
+   "technologies": [
+    "JavaScript"
+   ],
+   "verified_on": "2026-12-04",
+   "sources": [
+    "https://web.dev/learn/javascript"
+   ],
+   "prerequisites": "No formal prerequisite is specified on the course overview; this course introduces the language fundamentals.",
+   "cost_note": "Learning materials are freely accessible on the linked official site.",
+   "certificate_note": "No completion certificate was verified on the linked public course page.",
+   "resource_type": "Course"
+  },
+  {
+   "id": "architecture-mit-systems",
+   "name": "MIT 6.1800: Computer Systems Engineering (2026)",
+   "platform": "un",
+   "topic": "architecture",
+   "cost": "free",
+   "hours": "Self-paced; total not specified",
+   "core": false,
+   "cert": false,
+   "url": "https://web.mit.edu/6.1800/www/",
+   "why": "Study operating systems, networks, distributed systems and security through public course readings and assignments. The 2026 offering does not provide recorded lectures.",
+   "level": "unspecified",
+   "tracks": [
+    "architecture"
+   ],
+   "technologies": [
+    "Computer systems",
+    "Networking",
+    "Distributed systems"
+   ],
+   "verified_on": "2026-12-04",
+   "sources": [
+    "https://web.mit.edu/6.1800/www/",
+    "https://web.mit.edu/6.1800/www/faq.shtml"
+   ],
+   "prerequisites": "MIT requires 6.1910 and stresses broader computer science experience. Independent learners should review equivalent material first.",
+   "cost_note": "Public course pages and linked open materials are free. Some enrolled-student services require MIT access; 2026 lectures are not recorded.",
+   "certificate_note": "Public materials do not include MIT credit, grading or a completion certificate.",
+   "resource_type": "University course materials"
+  },
+  {
+   "id": "architecture-mit-distributed",
+   "name": "MIT 6.5840: Distributed Systems (2026)",
+   "platform": "un",
+   "topic": "architecture",
+   "cost": "free",
+   "hours": "Self-paced; total not specified",
+   "core": false,
+   "cert": false,
+   "url": "https://pdos.csail.mit.edu/6.5840/",
+   "why": "Work through distributed-systems readings and labs focused on replication, consistency and fault tolerance. This graduate course uses real systems to examine engineering trade-offs.",
+   "level": "unspecified",
+   "tracks": [
+    "architecture"
+   ],
+   "technologies": [
+    "Distributed systems",
+    "Replication",
+    "Fault tolerance"
+   ],
+   "verified_on": "2026-12-04",
+   "sources": [
+    "https://pdos.csail.mit.edu/6.5840/"
+   ],
+   "prerequisites": "The course lists 6.1910 and 6.1800 or 6.1810, or equivalents, and substantial programming experience.",
+   "cost_note": "Public course materials are free to access; MIT enrolment, grading and credit are not included.",
+   "certificate_note": "No completion certificate is advertised for independent use of the public materials.",
+   "resource_type": "Graduate course materials"
+  },
+  {
+   "id": "architecture-cmu-databases",
+   "name": "CMU 15-445/645: Database Systems (Fall 2025)",
+   "platform": "un",
+   "topic": "architecture",
+   "cost": "free",
+   "hours": "Self-paced; total not specified",
+   "core": false,
+   "cert": false,
+   "url": "https://15445.courses.cs.cmu.edu/fall2025/",
+   "why": "Explore database storage, indexes, transactions, query execution and recovery. The archived course also covers concurrency and distributed database design.",
+   "level": "unspecified",
+   "tracks": [
+    "architecture"
+   ],
+   "technologies": [
+    "Database systems",
+    "SQL",
+    "Transactions",
+    "Distributed systems"
+   ],
+   "verified_on": "2026-12-04",
+   "sources": [
+    "https://15445.courses.cs.cmu.edu/fall2025/"
+   ],
+   "prerequisites": "This is a university database-systems archive. Check its syllabus before attempting projects; Backprop recommends substantial programming experience.",
+   "cost_note": "The Fall 2025 public course archive is freely accessible. Enrolled-student grading and university credit are not included.",
+   "certificate_note": "No independent-study completion certificate is advertised on the public archive.",
+   "resource_type": "University course archive"
+  },
+  {
+   "id": "architecture-azure",
+   "name": "Build great solutions with the Azure Well-Architected Framework",
+   "platform": "ms",
+   "topic": "architecture",
+   "cost": "free",
+   "hours": "Self-paced; 6 modules",
+   "core": false,
+   "cert": false,
+   "url": "https://learn.microsoft.com/en-us/training/paths/azure-well-architected-framework/",
+   "why": "Review architecture through reliability, security, cost, operational excellence and performance. Use the framework to reason about the quality of cloud solutions.",
+   "level": "beginner",
+   "tracks": [
+    "architecture"
+   ],
+   "technologies": [
+    "Azure",
+    "Cloud architecture",
+    "Reliability"
+   ],
+   "verified_on": "2026-12-04",
+   "sources": [
+    "https://learn.microsoft.com/en-us/training/paths/azure-well-architected-framework/"
+   ],
+   "prerequisites": "None listed by Microsoft.",
+   "cost_note": "Microsoft Learn training is free; Azure services used separately may incur charges.",
+   "certificate_note": "This learning path does not itself award a Microsoft professional certification.",
+   "resource_type": "Learning path"
+  },
+  {
+   "id": "architecture-grokking",
+   "name": "Grokking the System Design Interview",
+   "platform": "designgurus",
+   "topic": "architecture",
+   "cost": "paid",
+   "hours": "20 hours",
+   "core": false,
+   "cert": true,
+   "url": "https://www.designgurus.io/course/grokking-the-system-design-interview",
+   "why": "Practise a system design interview framework and work through scalability and reliability choices. Topics include caching, partitioning, load balancing and database trade-offs.",
+   "level": "beginner",
+   "tracks": [
+    "architecture"
+   ],
+   "technologies": [
+    "System design",
+    "Caching",
+    "Load balancing",
+    "Distributed systems"
+   ],
+   "verified_on": "2026-12-04",
+   "sources": [
+    "https://www.designgurus.io/course/grokking-the-system-design-interview"
+   ],
+   "prerequisites": "Listed as beginner level. Backprop recommends basic programming and web application familiarity.",
+   "cost_note": "Paid course. The page offers an individual purchase and subscription options; check the current price before enrolling.",
+   "certificate_note": "The course page lists a certificate of completion with course access.",
+   "resource_type": "Course",
+   "certificate_type": "Course completion certificate"
+  },
+  {
+   "id": "security-cs50",
+   "name": "CS50 Introduction to Cybersecurity",
+   "platform": "hv",
+   "topic": "cybersecurity",
+   "cost": "freecert",
+   "hours": "5 weeks of material + final project",
+   "core": false,
+   "cert": true,
+   "url": "https://cs50.harvard.edu/cybersecurity/",
+   "why": "Learn to secure accounts, data, systems and software while preserving privacy. The course introduces security risks and trade-offs for technical and nontechnical learners.",
+   "level": "beginner",
+   "tracks": [
+    "cybersecurity"
+   ],
+   "technologies": [
+    "Cybersecurity",
+    "Privacy",
+    "Account security"
+   ],
+   "verified_on": "2026-12-04",
+   "sources": [
+    "https://cs50.harvard.edu/cybersecurity/",
+    "https://cs50.harvard.edu/cybersecurity/certificate/"
+   ],
+   "prerequisites": "Designed for learners with or without prior experience.",
+   "cost_note": "OpenCourseWare is free. Qualifying submissions can earn a free CS50 certificate; an edX verified certificate is a separate paid option.",
+   "certificate_note": "Earn at least 70% on each problem and the final project to qualify for the free CS50 certificate.",
+   "resource_type": "Course",
+   "certificate_type": "CS50 completion certificate"
+  },
+  {
+   "id": "security-portswigger",
+   "name": "PortSwigger Web Security Academy",
+   "platform": "portswigger",
+   "topic": "cybersecurity",
+   "cost": "free",
+   "hours": "Self-paced; total not specified",
+   "core": false,
+   "cert": false,
+   "url": "https://portswigger.net/web-security",
+   "why": "Learn web application security with interactive practice labs. Explore injection, authentication, access control and API vulnerabilities, then test understanding in the Academy environment.",
+   "level": "unspecified",
+   "tracks": [
+    "cybersecurity"
+   ],
+   "technologies": [
+    "Web security",
+    "Burp Suite",
+    "API security"
+   ],
+   "verified_on": "2026-12-04",
+   "sources": [
+    "https://portswigger.net/web-security"
+   ],
+   "prerequisites": "Backprop recommends basic HTTP and web development familiarity. Follow the Academy learning paths and use its provided practice labs.",
+   "cost_note": "Academy training and labs are free. Burp Suite Community Edition is available for practice.",
+   "certificate_note": "Academy training does not itself award the separate Burp Suite Certified Practitioner credential.",
+   "resource_type": "Interactive learning platform"
+  },
+  {
+   "id": "security-secure-software",
+   "name": "Developing Secure Software (LFD121)",
+   "platform": "lf",
+   "topic": "cybersecurity",
+   "cost": "free",
+   "hours": "16–20 hours",
+   "core": false,
+   "cert": true,
+   "url": "https://training.linuxfoundation.org/training/developing-secure-software-lfd121/",
+   "why": "Apply secure design, input validation, supply-chain practices and threat modelling. Learn to use security verification and analysis as part of software development.",
+   "level": "beginner",
+   "tracks": [
+    "cybersecurity"
+   ],
+   "technologies": [
+    "Secure coding",
+    "Threat modeling",
+    "Software supply chain"
+   ],
+   "verified_on": "2026-12-04",
+   "sources": [
+    "https://training.linuxfoundation.org/training/developing-secure-software-lfd121/"
+   ],
+   "prerequisites": "The provider assumes you already know how to develop software to some degree.",
+   "cost_note": "Listed at $0 with 90 days of course access; enrolment is required.",
+   "certificate_note": "The course includes a digital badge, distinct from a proctored professional certification.",
+   "resource_type": "Course",
+   "certificate_type": "Digital badge"
+  },
+  {
+   "id": "security-cisco-intro",
+   "name": "Cisco Introduction to Cybersecurity",
+   "platform": "cisco",
+   "topic": "cybersecurity",
+   "cost": "free",
+   "hours": "6 hours",
+   "core": false,
+   "cert": true,
+   "url": "https://www.netacad.com/courses/introduction-to-cybersecurity",
+   "why": "Explore cyber threats, personal data protection and organisational defence. Introductory modules, labs and quizzes also explain legal issues and security careers.",
+   "level": "beginner",
+   "tracks": [
+    "cybersecurity"
+   ],
+   "technologies": [
+    "Cybersecurity",
+    "Network security",
+    "Privacy"
+   ],
+   "verified_on": "2026-12-04",
+   "sources": [
+    "https://www.netacad.com/courses/introduction-to-cybersecurity"
+   ],
+   "prerequisites": "Beginner course; no prior security qualification is stated on the course overview.",
+   "cost_note": "Free self-paced course through Cisco Networking Academy; enrolment is required.",
+   "certificate_note": "The course advertises achievement badges. These are separate from Cisco professional certification exams.",
+   "resource_type": "Course",
+   "certificate_type": "Digital badge"
+  },
+  {
+   "id": "security-cisco-networks",
+   "name": "Cisco Networking Basics",
+   "platform": "cisco",
+   "topic": "cybersecurity",
+   "cost": "free",
+   "hours": "22 hours",
+   "core": false,
+   "cert": true,
+   "url": "https://www.netacad.com/courses/networking-basics",
+   "why": "Build the networking foundation for security work: devices, protocols, addressing and network applications. Practise configuring connections and testing how data moves.",
+   "level": "beginner",
+   "tracks": [
+    "cybersecurity"
+   ],
+   "technologies": [
+    "Networking",
+    "TCP/IP",
+    "Network security"
+   ],
+   "verified_on": "2026-12-04",
+   "sources": [
+    "https://www.netacad.com/courses/networking-basics",
+    "https://www.netacad.com/courses/networking-basics/how-routers-work?courseLang=en-US"
+   ],
+   "prerequisites": "No prerequisites according to Cisco course guidance.",
+   "cost_note": "Free self-paced course through Cisco Networking Academy; enrolment is required.",
+   "certificate_note": "Course achievement badges are available; completion is not a CCST or CCNA certification.",
+   "resource_type": "Course",
+   "certificate_type": "Digital badge"
+  },
+  {
+   "id": "security-microsoft-identity",
+   "name": "Introduction to security, compliance, and identity concepts",
+   "platform": "ms",
+   "topic": "cybersecurity",
+   "cost": "free",
+   "hours": "Self-paced; 2 modules",
+   "core": false,
+   "cert": false,
+   "url": "https://learn.microsoft.com/en-us/training/paths/describe-concepts-of-security-compliance-identity/",
+   "why": "Learn shared responsibility, Zero Trust, encryption and data residency, then connect authentication and authorisation to identity providers and single sign-on.",
+   "level": "beginner",
+   "tracks": [
+    "cybersecurity"
+   ],
+   "technologies": [
+    "Zero Trust",
+    "Identity",
+    "Microsoft Entra",
+    "Azure"
+   ],
+   "verified_on": "2026-12-04",
+   "sources": [
+    "https://learn.microsoft.com/en-us/training/paths/describe-concepts-of-security-compliance-identity/",
+    "https://learn.microsoft.com/en-us/certifications/exams/SC-900/"
+   ],
+   "prerequisites": "None listed by Microsoft.",
+   "cost_note": "Microsoft Learn training is free. The related SC-900 certification exam is separate and paid.",
+   "certificate_note": "Completing this learning path does not award the SC-900 certification.",
+   "resource_type": "Learning path"
   }
  ],
  "catalogs": {

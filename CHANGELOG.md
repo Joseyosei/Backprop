@@ -2,6 +2,26 @@
 
 Freshness is the product. Every verification pass gets an entry here with the date it was checked.
 
+## 2026-12-04
+
+Added 26 sourced courses, tutorials and learning paths: six mobile, five backend, four frontend,
+five architecture/design and six security resources. The catalogue now has 992 resources from
+38 providers, with 194 offering free learning access. All 795 DataCamp records remain unchanged.
+Reused FastAPI, Full Stack Open, React and Next.js IDs in the new collections. Rechecked and refreshed
+the React and Next.js descriptions and source details. Existing FDE stages and saved IDs are preserved.
+
+Added five prominent collections, technology tags, direct track links and guidance on where to start.
+Progress now reflects the selected collection. Provider levels or durations absent from public pages
+remain unspecified. The sources distinguish free training, paid courses, badges, conditional CS50
+certificates, university archives and professional exams. MIT 6.1800 explicitly notes the absence
+of recorded 2026 lectures. Per-resource source URLs and dates are stored in courses.json.
+
+Extended source-detail checks to the new collections. Replaying an older DataCamp snapshot now
+preserves newer overall catalogue dates. Validation covers that regression, the new collection URLs,
+mobile platform filters, credentials, progress persistence and the unchanged DataCamp/FDE views.
+Integrity validation, eight importer tests and rendering tests for both source and standalone pages
+passed. The five collection cards and mobile course view were also previewed in Brave.
+
 ## 2026-12-03
 
 Imported the full public DataCamp catalogue: 795 unique courses across 40 technologies. Added 788

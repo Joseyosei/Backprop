@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Backprop — AI, data and technology courses</title>
-<meta name="description" content="Explore 966 learning resources from 28 providers, including all 795 courses in DataCamp's public catalogue. 169 offer free learning access. Follow the Forward Deployed Engineer path from 0 to 1.">
+<meta name="description" content="Explore 992 learning resources from 38 providers, including all 795 courses in DataCamp's public catalogue. 194 offer free learning access. Follow the Forward Deployed Engineer path from 0 to 1.">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,6 +67,8 @@
 
   /* ---------- tracks ---------- */
   .tracks{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:12px}
+  #development{scroll-margin-top:78px}
+  #development-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
   .tcard{border:1px solid var(--line);border-radius:var(--r);padding:15px 16px;background:var(--card);
     cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.16s}
   .tcard:hover{border-color:#b9c6da;transform:translateY(-1px);box-shadow:var(--shadow)}
@@ -223,25 +225,26 @@
     <a class="brand" href="#top"><img src="/logo.svg" alt=""><span>Backprop<i>.school</i></span></a>
     <span class="sp"></span>
     <a class="nlink hide" href="#tracks">Tracks</a>
+    <a class="nlink hide" href="#development">Build &amp; secure</a>
     <a class="nlink" href="#fde">FDE 0 &rarr; 1</a>
     <a class="nlink hide" href="#retired">Retired exams</a>
     <a class="nlink hide" href="#degree">Your degree</a>
-    <a class="nlink" href="#courses">All 966</a>
+    <a class="nlink" href="#courses">All 992</a>
   </div>
 </nav>
 
 <header id="top">
   <div class="wrap">
-    <span class="kicker">DataCamp catalogue added &middot; 3 December 2026</span>
+    <span class="kicker">New: mobile, web, system design &amp; security &middot; 4 December 2026</span>
     <h1>Build your next skill. <em>Find your next step.</em></h1>
-    <p class="lede">966 courses and learning resources across 28 providers, including DataCamp's full public
-      catalogue. Explore AI, data, software and cloud skills, or follow a curated career path.
-      169 offer free learning access. Filter by your degree to find the gaps in what you are already learning.</p>
+    <p class="lede">992 courses and learning resources across 38 providers, including DataCamp's full public
+      catalogue. Build iOS and Android apps, learn frontend and backend development, and explore system design and cybersecurity.
+      194 offer free learning access. Filter by your degree to find the gaps in what you are already learning.</p>
     <div class="stats">
-      <div><b>966</b><span>learning resources</span></div>
-      <div><b>169</b><span>free learning access</span></div>
+      <div><b>992</b><span>learning resources</span></div>
+      <div><b>194</b><span>free learning access</span></div>
       <div><b>795</b><span>DataCamp courses</span></div>
-      <div><b>28</b><span>providers</span></div>
+      <div><b>38</b><span>providers</span></div>
       <div><b>22</b><span>degrees mapped</span></div>
       <div><b>5</b><span>retired exams flagged</span></div>
     </div>
@@ -249,6 +252,16 @@
 </header>
 
 <main>
+<section id="development" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Build apps. Design systems. Learn security.</h2>
+      <p>Five new collections with 26 new courses, tutorials and learning paths, plus existing web development resources.
+        Explore the foundations, then choose a framework or go deeper. Official sources checked 4 December 2026.</p>
+    </div>
+    <div class="tracks" id="development-grid"></div>
+  </div>
+</section>
 <section id="datacamp" style="padding-bottom:0">
   <div class="wrap catalog-callout">
     <div><h2>All of DataCamp, in one place</h2>
@@ -319,7 +332,7 @@
 <div class="fbar" id="courses">
   <div class="wrap row">
     <button class="btn pill" id="togg" aria-expanded="false">Filters</button>
-    <input class="search" id="q" type="search" placeholder="Search 966 resources" aria-label="Search courses">
+    <input class="search" id="q" type="search" placeholder="Search 992 resources" aria-label="Search courses">
     <select class="select" id="catalog-select" aria-label="Course catalogue"><option value="all">All resources</option><option value="datacamp">DataCamp · 795 courses</option></select>
     <span id="chips" style="display:flex;gap:6px"></span>
     <span class="sp" style="flex:1"></span>
@@ -352,6 +365,7 @@
 
 <section style="padding-top:22px">
   <div class="wrap">
+    <div id="track-note" class="catalog-note hidden"></div>
     <div id="catalog-note" class="catalog-note hidden"></div>
     <p class="results" id="result-count" role="status" aria-live="polite"></p>
     <div id="list"></div>
@@ -368,8 +382,9 @@
       official pages on 3 December 2026; open their source details for prerequisites and certificate conditions.
       The 795 DataCamp listings were imported from its <a href="https://www.datacamp.com/courses-all">public catalogue</a>
       on 3 December. Their metadata is source-checked; they have not each received an editorial review.
-      This import does not re-verify other providers. Where marketing disagrees with terms, the terms win.</p>
-    <p><b>Nothing here is an affiliate link.</b> 169 of the 966 learning resources offer free learning access.
+      The 26 development and security additions and the React and Next.js listings were checked on 4 December 2026.
+      Other listings retain their earlier check dates. Where marketing disagrees with terms, the terms win.</p>
+    <p><b>Nothing here is an affiliate link.</b> 194 of the 992 learning resources offer free learning access.
       The ranking is not for sale.</p>
     <p><b>University module lists</b> were read off each institution's own course pages where marked verified.
       Where a programme is marked unverified, it exists and the subject coverage is an informed estimate rather
@@ -385,7 +400,7 @@
 
 <div class="rail">
   <div class="wrap">
-    <b id="pdone">0 / 966</b>
+    <b id="pdone">0 / 992</b>
     <span class="bar"><i id="pbar"></i></span>
     <span id="pnote">Tick courses as you finish them. Progress saves in this browser.</span>
   </div>
@@ -429,11 +444,13 @@ async function boot(){
   document.getElementById("technology").innerHTML='<option value="all">All technologies</option>'+
     technologies.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join("");
 
-  document.getElementById("trackgrid").innerHTML=Object.entries(D.tracks).map(([k,v])=>{
+  const trackCards=featured=>Object.entries(D.tracks).filter(([k,v])=>!!v.featured===featured).map(([k,v])=>{
     const c=D.courses.filter(x=>x.tracks.includes(k));
     const f=c.filter(x=>FREE.includes(x.cost)).length;
     return `<button class="tcard${track===k?" on":""}" data-tr="${k}" aria-pressed="${track===k}"><b>${esc(v.name)}</b><p>${esc(v.blurb)}</p>
-      <span class="n">${c.length} courses &middot; ${f} free</span></button>`;}).join("");
+      <span class="n">${c.length} resources &middot; ${f} free</span></button>`;}).join("");
+  document.getElementById("trackgrid").innerHTML=trackCards(false);
+  document.getElementById("development-grid").innerHTML=trackCards(true);
 
   document.getElementById("retiredrows").innerHTML=D.retired.map(r=>
     `<tr><td class="c mono">${esc(r.code)}</td><td>${esc(r.name)}</td>
@@ -538,6 +555,10 @@ function render(resetPage=true){
   document.getElementById("technology").value=technology;
   document.querySelectorAll("[data-p]").forEach(b=>b.classList.toggle("on",b.dataset.p===plat));
   const note=document.getElementById("catalog-note");
+  const trackNote=document.getElementById("track-note");
+  const selectedTrack=D.tracks[track];
+  trackNote.classList.toggle("hidden",!selectedTrack?.guidance);
+  trackNote.innerHTML=selectedTrack?.guidance ? `<b>${esc(selectedTrack.name)}</b><p>${esc(selectedTrack.guidance)}</p><p>Suggested learning order by Backprop. Check each resource's prerequisites and access details; unspecified levels and durations have not been estimated.</p>` : "";
   note.classList.toggle("hidden",catalog!=="datacamp");
   const dc=D.catalogs.datacamp;
   note.innerHTML=`<b>${dc.count} DataCamp course listings</b><p>Public catalogue checked ${esc(dc.checked_on)}. Course metadata is from DataCamp; these additions are not individually ranked or assigned to career paths.</p><p>${esc(dc.access_note)}</p><a href="${esc(dc.source)}">View DataCamp catalogue</a> &middot; <a href="${esc(dc.pricing)}">Current plans and pricing</a>`;
@@ -572,13 +593,13 @@ function render(resetPage=true){
       }).join("") : '<div class="empty"><b>No path courses match these filters.</b><br>Clear a filter to see the learning sequence.</div>');
   }else document.getElementById("list").innerHTML=catalogue;
 
-  const progressCourses=path ? D.courses.filter(c=>c.tracks.includes(track)) : catalog==="datacamp" ? D.courses.filter(c=>c.catalog==="datacamp") : D.courses;
+  const progressCourses=D.courses.filter(c=>(track==="all"||c.tracks.includes(track))&&(catalog==="all"||c.catalog===catalog));
   const total=progressCourses.length, d=progressCourses.filter(c=>done[c.id]).length;
   document.getElementById("pdone").textContent=d+" / "+total;
-  document.getElementById("pbar").style.width=(d/total*100)+"%";
+  document.getElementById("pbar").style.width=(total?d/total*100:0)+"%";
   document.getElementById("pnote").textContent = d===0
-    ? (path?"FDE path. ":"")+"Tick courses as you finish them. Progress saves in this browser."
-    : (path?"FDE path: ":"")+Math.round(d/total*100)+"% complete. "+vis.length+" courses shown.";
+    ? "Tick courses as you finish them. Progress saves in this browser."
+    : Math.round(d/total*100)+"% complete in this collection. "+vis.length+" courses shown.";
 
   const ch=[];
   if(catalog!=="all") ch.push(["catalog","DataCamp catalogue"]);

@@ -2,7 +2,7 @@
 
 A map of AI, data and technology courses, with curated career paths and sourced catalogue metadata.
 
-**966 learning resources across 28 providers. 169 offer free learning access. 22 university programmes mapped.**
+**992 learning resources across 38 providers. 194 offer free learning access. 22 university programmes mapped.**
 
 Includes **all 795 courses in DataCamp's public catalogue**, checked on 3 December 2026.
 Browse `/?catalog=datacamp#courses`, filter by 40 technologies, or search by title and topic.
@@ -56,7 +56,8 @@ aggregators do not bother doing:
 DataCamp, Google, Coursera, Hugging Face, DeepLearning.AI, LangChain Academy, Harvard, Oracle,
 LinkedIn Learning, AWS, Microsoft, NVIDIA, OpenAI, Anthropic, IBM, Rust, React, fast.ai, freeCodeCamp,
 OWASP, Khan Academy and 3Blue1Brown, open-source and community resources, and university open
-courseware (MIT, Stanford, Helsinki).
+courseware (MIT, Stanford, Helsinki), Apple, Expo, The Odin Project, Django, Spring, MDN/Mozilla,
+Design Gurus, PortSwigger, Linux Foundation and Cisco Networking Academy.
 
 ## Topics
 
@@ -64,7 +65,8 @@ Machine learning, LLMs and prompting, RAG and vector databases, AI agents, fine-
 MLOps and certifications, computer vision, ethics and governance, Python and data, portfolio and tooling,
 systems and GPU, web and product, maths foundations, data engineering and SQL, AI security and
 red-teaming, reinforcement learning, quantum computing, speech and audio, time series and forecasting,
-career and interview.
+career and interview, iOS and Android development, frontend, backend, system architecture and
+design, and cybersecurity.
 
 ## Degree overlap
 
@@ -76,7 +78,34 @@ unverified and treated as estimates.
 ## Tracks
 
 AI Engineer, ML Engineer, Data Scientist, MLOps and Platform, Research, Systems and GPU,
-Product Builder, Complete Beginner, Forward Deployed Engineer (0 to 1).
+Product Builder, Complete Beginner, Forward Deployed Engineer (0 to 1), Mobile Apps, Backend,
+Frontend, System Architecture & Design, and Security & Cybersecurity.
+
+## App development, architecture and security
+
+Added 26 resources checked on official pages on 4 December 2026, with 25 offering free learning
+access. Existing React, Next.js, FastAPI and Full Stack Open IDs are reused in the new collections.
+
+| Collection | Resources | Open directly |
+|---|---:|---|
+| Mobile apps: iOS & Android | 6 | `/?track=mobile#courses` |
+| Backend development | 7 | `/?track=backend#courses` |
+| Frontend development | 7 | `/?track=frontend#courses` |
+| System architecture & design | 5 | `/?track=architecture#courses` |
+| Security & cybersecurity | 6 | `/?track=cybersecurity#courses` |
+
+Collections overlap: Full Stack Open appears in both frontend and backend. Native mobile courses
+cover Apple/SwiftUI and Android/Kotlin; Flutter and React Native with Expo cover multiple platforms.
+Backend choices include Django, Express, FastAPI, Spring and ASP.NET Core. Architecture covers
+systems, databases, distributed systems, Azure and a paid interview course. Security includes
+CS50, Cisco, PortSwigger, secure software development and Microsoft's identity fundamentals.
+
+Each new listing distinguishes courses, tutorials and public university materials, with prerequisites,
+source links, a check date, access costs and credential conditions. Missing provider levels or total
+durations remain unspecified. Learning-order suggestions are Backprop guidance. Public university
+archives do not include enrolment or credit; MIT 6.1800's 2026 lectures are not recorded. Course badges
+and completion certificates are labelled separately from professional certification exams.
+Progress is scoped to the selected collection and still uses the same local saved course IDs.
 
 ## Forward Deployed Engineer: 0 to 1
 
@@ -162,7 +191,7 @@ Update page/README counts and the dated changelog after a refresh.
 
 ## No affiliate links
 
-169 of the 966 resources offer free learning access. The ranking is not for sale.
+194 of the 992 resources offer free learning access. The ranking is not for sale.
 
 ## Changelog
 

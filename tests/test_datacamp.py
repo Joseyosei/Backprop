@@ -19,7 +19,7 @@ class CatalogueImportTests(unittest.TestCase):
         courses = [c for c in self.data['courses'] if c.get('catalog') == 'datacamp']
         self.assertEqual(len(courses), 795)
         self.assertEqual(len({c['url'] for c in courses}), 795)
-        self.assertEqual(len(self.data['courses']), 966)
+        self.assertEqual(len(self.data['courses']), 992)
         self.assertEqual(sum(c['level'] == 'unspecified' for c in courses), 2)
 
     def test_existing_ids_and_paths_preserved(self):
@@ -28,6 +28,12 @@ class CatalogueImportTests(unittest.TestCase):
         fde = [c for c in self.data['courses'] if 'fde' in c['tracks']]
         self.assertEqual(len(fde), 12)
         self.assertTrue(all(c.get('catalog') != 'datacamp' for c in fde))
+
+    def test_older_snapshot_preserves_newer_catalogue_date(self):
+        self.data['updated'] = '2026-12-04'
+        result = merge(self.data, self.snapshot)
+        self.assertEqual(result['updated'], '2026-12-04')
+        self.assertEqual(result['catalogs']['datacamp']['checked_on'], '2026-12-03')
 
     def test_partial_response_rejected(self):
         with self.assertRaises(ValueError):
