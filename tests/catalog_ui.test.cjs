@@ -19,7 +19,7 @@ async function load(file,search='',storage=new Map()){
   };
   const location={href:'https://backprop.test/'+search,search};
   const context=vm.createContext({
-    URL,URLSearchParams,setTimeout,clearTimeout,console,location,
+    URL,URLSearchParams,setTimeout,clearTimeout,console,location,window:{addEventListener(){}},
     history:{replaceState(_,__,url){location.href=String(url)}},
     document:{getElementById:element,querySelectorAll(){return []},addEventListener(type,fn){events[type]=fn}},
     localStorage:{getItem:key=>storage.get(key)||null,setItem:(key,value)=>storage.set(key,value),removeItem:key=>storage.delete(key)},
@@ -33,7 +33,7 @@ async function load(file,search='',storage=new Map()){
 }
 
 (async()=>{
-  for(const file of ['index.html','dist/index.html']){
+  for(const file of ['courses.html','dist/courses.html']){
     const app=await load(file,'?catalog=datacamp',new Map([['backprop.v1',JSON.stringify({p2b:1})]]));
     const {run,element}=app;
     assert.equal(run('visible().length'),795);

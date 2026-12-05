@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backprop — AI, data and technology courses</title>
+<meta name="description" content="Explore 992 learning resources from 38 providers, including all 795 courses in DataCamp's public catalogue. 194 offer free learning access. Follow the Forward Deployed Engineer path from 0 to 1.">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0e1726; --body:#243246; --mute:#64748b; --line:#e2e8f0; --soft:#f6f8fb;
+    --card:#fff; --mint:#5be7a9; --blue:#2f7df6; --deep:#0e1726;
+    --warnbg:#fff8e8; --warnln:#e8c979; --warnink:#6b4e05;
+    --okbg:#e8f8f0; --okink:#0b6b43; --feeink:#8a4b00; --feebg:#fdf0e0;
+    --r:12px; --shadow:0 1px 2px rgba(14,23,38,.05),0 8px 24px -12px rgba(14,23,38,.12);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:auto}
+  body{margin:0;background:#fff;color:var(--body);font:15px/1.6 Inter,system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3{color:var(--ink);margin:0;letter-spacing:-.02em}
+
+  /* ---------- nav ---------- */
+  nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;gap:14px;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:var(--ink);
+    letter-spacing:-.03em}
+  .brand img{width:30px;height:30px;border-radius:7px;display:block}
+  .brand span i{font-style:normal;color:var(--mute);font-weight:500}
+  nav .sp{flex:1}
+  .nlink{font-size:13.5px;color:var(--mute);font-weight:500;white-space:nowrap}
+  .nlink:hover{color:var(--ink);text-decoration:none}
+  @media(max-width:720px){ .nlink.hide{display:none} }
+
+  /* ---------- hero ---------- */
+  header{background:
+      radial-gradient(900px 420px at 88% -8%,rgba(91,231,169,.16),transparent 62%),
+      radial-gradient(760px 380px at 4% 0%,rgba(47,137,246,.14),transparent 58%),
+      var(--deep);
+    color:#fff;padding:62px 0 54px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;
+    letter-spacing:.06em;text-transform:uppercase;color:#9fe8c6;background:rgba(91,231,169,.12);
+    border:1px solid rgba(91,231,169,.3);padding:5px 11px;border-radius:99px}
+  header h1{color:#fff;font-size:clamp(30px,5vw,47px);line-height:1.08;margin:18px 0 0;max-width:19ch;
+    font-weight:800}
+  header h1 em{font-style:normal;background:linear-gradient(100deg,var(--mint),var(--blue));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  header p.lede{color:#b7c4d8;font-size:17px;max-width:62ch;margin:18px 0 0}
+  .stats{display:flex;flex-wrap:wrap;gap:30px;margin-top:30px}
+  .stats div b{display:block;font-size:27px;font-weight:800;color:#fff;line-height:1.1;
+    font-variant-numeric:tabular-nums}
+  .stats div span{font-size:12.5px;color:#93a3bb}
+
+  /* ---------- sections ---------- */
+  section{padding:46px 0}
+  .shead{margin-bottom:20px}
+  .shead h2{font-size:24px}
+  .shead p{color:var(--mute);margin:7px 0 0;max-width:72ch;font-size:14.5px}
+
+  /* ---------- tracks ---------- */
+  .tracks{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:12px}
+  #development{scroll-margin-top:78px}
+  #development-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+  .tcard{border:1px solid var(--line);border-radius:var(--r);padding:15px 16px;background:var(--card);
+    cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.16s}
+  .tcard:hover{border-color:#b9c6da;transform:translateY(-1px);box-shadow:var(--shadow)}
+  .tcard.on{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
+  .tcard b{display:block;color:var(--ink);font-size:15px;margin-bottom:5px}
+  .tcard p{margin:0;font-size:12.8px;color:var(--mute);line-height:1.5}
+  .tcard .n{margin-top:9px;font-size:11.5px;font-weight:700;color:var(--blue)}
+  #fde{scroll-margin-top:78px;padding-top:0}
+  .path-callout{border:1px solid #a8dec7;border-radius:var(--r);padding:24px;
+    background:linear-gradient(120deg,#edf9f3,#f2f6fe)}
+  .path-callout h2{font-size:24px}
+  .path-callout p{max-width:80ch;font-size:14px}
+  .path-callout .eyebrow{color:var(--okink);font-size:12px;font-weight:700;letter-spacing:.05em}
+  .path-stages{display:flex;flex-wrap:wrap;gap:7px;margin:17px 0}
+  .path-stages span{font-size:12px;padding:4px 9px;border:1px solid #cbded7;border-radius:6px;background:#fff}
+  .stage-note{font-size:13px;color:var(--mute);max-width:85ch;margin:0 0 12px}
+  .milestone{font-size:13px;border-left:3px solid var(--mint);padding:10px 14px;background:var(--soft);margin:12px 0 24px}
+  .verification{font-size:12px;color:var(--mute);margin-top:10px}
+  .verification summary{cursor:pointer;color:var(--okink)}
+  .verification p{margin:6px 0;max-width:85ch}
+  .path-summary{padding:16px 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--soft)}
+  .path-summary h2{font-size:20px}
+  .path-summary p{font-size:13px;margin:6px 0}
+  @media(max-width:540px){.rail .wrap{flex-wrap:wrap;gap:5px 12px}.rail #pnote{white-space:normal;width:100%;font-size:11px}}
+
+  /* ---------- retired table ---------- */
+  .alert{background:var(--warnbg);border:1px solid var(--warnln);border-radius:var(--r);
+    padding:16px 18px;overflow-x:auto}
+  .alert h3{font-size:15.5px;color:var(--warnink);margin-bottom:5px}
+  .alert p{margin:0 0 12px;font-size:13.6px;color:#6b5a28}
+  .alert table{width:100%;border-collapse:collapse;font-size:13px}
+  .alert th{text-align:left;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+    color:#8a7538;padding:5px 9px 5px 0;font-weight:700}
+  .alert td{padding:6px 9px 6px 0;border-top:1px solid rgba(180,150,70,.26);color:#4f431f}
+  .alert td.c{font-weight:700;color:var(--warnink);white-space:nowrap}
+
+  /* ---------- filter bar ---------- */
+  .fbar{position:sticky;top:62px;z-index:30;background:rgba(255,255,255,.95);
+    backdrop-filter:blur(8px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);scroll-margin-top:62px}
+  .fbar .row{display:flex;align-items:center;gap:8px;height:54px;overflow-x:auto;scrollbar-width:none}
+  .fbar .row::-webkit-scrollbar{display:none}
+  button.btn{font:inherit;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;
+    border:1px solid var(--line);background:#fff;color:var(--body);border-radius:8px;padding:7px 12px;
+    transition:.14s;flex:0 0 auto}
+  button.btn:hover{border-color:#b9c6da;background:#fafcff}
+  button.btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  button.pill{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600}
+  button.pill::after{content:" \25BE"}
+  button.pill[aria-expanded="true"]::after{content:" \25B4"}
+  .panel{border-top:1px solid var(--line);background:var(--soft);max-height:min(46vh,400px);
+    overflow-y:auto;padding:4px 0 12px}
+  .frow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:9px 0;
+    border-bottom:1px dashed var(--line)}
+  .frow:last-child{border-bottom:none}
+  .frow>.lbl{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);
+    font-weight:700;width:66px;flex:0 0 66px}
+  @media(max-width:720px){ .frow>.lbl{width:100%;flex:0 0 100%;margin-bottom:-3px} }
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;background:var(--soft);
+    border:1px solid var(--line);border-radius:99px;padding:3px 7px 3px 11px;white-space:nowrap}
+  .chip i{font-style:normal;cursor:pointer;color:var(--mute);font-size:14px;padding:0 2px}
+  .chip i:hover{color:var(--ink)}
+  .search{flex:0 0 190px;border:1px solid var(--line);border-radius:8px;padding:7px 11px;
+    font:inherit;font-size:13px;min-width:140px}
+  .search:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,137,246,.12)}
+  .select{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff;max-width:100%}
+  .catalog-callout{display:flex;align-items:center;justify-content:space-between;gap:20px;border:1px solid var(--line);border-radius:var(--r);padding:22px;background:var(--soft)}
+  .catalog-callout h2{font-size:21px}.catalog-callout p{margin:6px 0 0;font-size:14px;color:var(--mute)}
+  .catalog-note{font-size:13px;padding:16px;background:var(--soft);border-radius:var(--r);margin-bottom:16px}
+  .catalog-note p{margin:5px 0}.results{color:var(--mute);font-size:13px;margin:0 0 10px}
+  .pagination{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;margin:24px 0;font-size:13px}
+  button:disabled{opacity:.45;cursor:default}
+  @media(max-width:600px){.catalog-callout{align-items:flex-start;flex-direction:column}.catalog-callout .btn{white-space:normal}}
+
+  /* ---------- course list ---------- */
+  .glist{display:flex;flex-direction:column;gap:10px}
+  .gh{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:26px 0 12px;padding-bottom:8px;
+    border-bottom:1px solid var(--line)}
+  .gh h3{font-size:16.5px}
+  .gh span{font-size:12.5px;color:var(--mute)}
+  .c{display:flex;gap:13px;border:1px solid var(--line);border-radius:var(--r);padding:14px 15px;
+    background:var(--card);transition:.14s}
+  .c:hover{border-color:#c6d2e2;box-shadow:var(--shadow)}
+  .c.done{background:#fbfefc;border-color:#d6ecdf}
+  .c.done .cn a{text-decoration:line-through;color:var(--mute)}
+  .cb{width:19px;height:19px;flex:0 0 19px;margin-top:2px;accent-color:#0b6b43;cursor:pointer}
+  .cbody{min-width:0;flex:1}
+  .cn{font-weight:600;font-size:14.6px;line-height:1.4;color:var(--ink)}
+  .cn a{color:var(--ink)}
+  .cwhy{color:var(--mute);font-size:13px;margin:5px 0 0;max-width:80ch}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:9px}
+  .t{display:inline-block;font-size:10.8px;font-weight:700;padding:2.5px 7px;border-radius:5px;
+    letter-spacing:.01em;white-space:nowrap}
+  .t-core{background:#fde9e9;color:#9b1c1c}
+  .t-cert{background:var(--okbg);color:var(--okink)}
+  .t-free{background:var(--okbg);color:var(--okink)}
+  .t-best{background:#d6f5e4;color:#07603a}
+  .t-fee{background:var(--feebg);color:var(--feeink)}
+  .t-sub{background:#eef1f6;color:#4a5568}
+  .t-plat{background:#eaf1fd;color:#1b4fa8}
+  .t-top{background:#f1ecfb;color:#4a2f9b}
+  .t-lvl{background:#f3f5f8;color:#5a6676}
+  .hrs{font-size:12.3px;color:var(--mute);white-space:nowrap}
+  .url{display:flex;align-items:center;gap:7px;margin-top:8px;flex-wrap:wrap}
+  .url code{font-size:11.2px;color:#55617a;background:var(--soft);border:1px solid var(--line);
+    border-radius:5px;padding:2px 6px;word-break:break-all;user-select:all}
+  button.mini{font-size:11px;padding:2.5px 8px;border-radius:5px;color:var(--mute);background:#fff;
+    border:1px solid var(--line);cursor:pointer;font:inherit;font-size:11px}
+  button.mini:hover{color:var(--ink);border-color:#b9c6da}
+  .empty{text-align:center;padding:56px 20px;color:var(--mute)}
+  .ucard b{font-size:14.2px}
+  .ucard .inst{display:block;font-size:11.6px;color:var(--blue);font-weight:700;margin-bottom:3px;
+    letter-spacing:.02em;text-transform:uppercase}
+  .ucard .unv{display:inline-block;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;
+    background:#fdf0e0;color:#8a4b00;margin-top:7px}
+  .upan{margin-top:14px;border:1px solid var(--line);border-left:3px solid var(--blue);
+    border-radius:var(--r);padding:16px 18px;background:var(--soft)}
+  .upan h3{font-size:15.5px;margin-bottom:3px}
+  .upan .sm{font-size:12.6px;color:var(--mute);margin:0 0 10px}
+  .upan p.note{font-size:13.2px;margin:0 0 11px}
+  .upan .mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:11px}
+  .upan .mods h4{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);
+    margin:0 0 5px;font-weight:700}
+  .upan .mods ul{margin:0;padding-left:17px;font-size:12.6px;color:var(--body)}
+  .upan .mods li{margin-bottom:2px}
+  .covered{opacity:.55}
+  .t-cov{background:#e7e9fc;color:#33409b}
+
+  /* ---------- progress rail ---------- */
+  .rail{position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--deep);color:#fff;
+    padding:9px 0;box-shadow:0 -6px 20px rgba(14,23,38,.16)}
+  .rail .wrap{display:flex;align-items:center;gap:14px}
+  .rail .bar{flex:1;height:7px;border-radius:99px;background:rgba(255,255,255,.17);overflow:hidden;
+    min-width:60px}
+  .rail .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),#2bb673);
+    transition:width .3s}
+  .rail b{font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .rail span{font-size:12px;color:#9fb0c7;white-space:nowrap}
+  main{padding-bottom:70px}
+
+  footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--mute);font-size:13px}
+  footer b{color:var(--ink)}
+  footer p{margin:0 0 9px;max-width:92ch}
+  .toast{position:fixed;left:50%;bottom:66px;transform:translateX(-50%) translateY(14px);
+    background:var(--ink);color:#fff;padding:10px 17px;border-radius:9px;font-size:13.4px;
+    opacity:0;pointer-events:none;transition:.24s;z-index:60}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .hidden{display:none !important}
+</style>
+</head>
+<body data-page="catalogue">
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/logo.svg" alt=""><span>Backprop<i>.school</i></span></a>
+    <span class="sp"></span>
+    <a class="nlink hide" href="#tracks">Tracks</a>
+    <a class="nlink hide" href="#development">Build &amp; secure</a>
+    <a class="nlink" href="#fde">FDE 0 &rarr; 1</a>
+    <a class="nlink hide" href="#retired">Retired exams</a>
+    <a class="nlink hide" href="#degree">Your degree</a>
+    <a class="nlink" href="#courses">All 992</a>
+    <span data-account-nav style="display:flex;gap:12px;font-size:13px"><a href="/login">Log in</a><a href="/signup">Sign up</a></span>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="wrap">
+    <span class="kicker">New: mobile, web, system design &amp; security &middot; 4 December 2026</span>
+    <h1>Build your next skill. <em>Find your next step.</em></h1>
+    <p class="lede">992 courses and learning resources across 38 providers, including DataCamp's full public
+      catalogue. Build iOS and Android apps, learn frontend and backend development, and explore system design and cybersecurity.
+      194 offer free learning access. Filter by your degree to find the gaps in what you are already learning.</p>
+    <div class="stats">
+      <div><b>992</b><span>learning resources</span></div>
+      <div><b>194</b><span>free learning access</span></div>
+      <div><b>795</b><span>DataCamp courses</span></div>
+      <div><b>38</b><span>providers</span></div>
+      <div><b>22</b><span>degrees mapped</span></div>
+      <div><b>5</b><span>retired exams flagged</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="development" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Build apps. Design systems. Learn security.</h2>
+      <p>Five new collections with 26 new courses, tutorials and learning paths, plus existing web development resources.
+        Explore the foundations, then choose a framework or go deeper. Official sources checked 4 December 2026.</p>
+    </div>
+    <div class="tracks" id="development-grid"></div>
+  </div>
+</section>
+<section id="datacamp" style="padding-bottom:0">
+  <div class="wrap catalog-callout">
+    <div><h2>All of DataCamp, in one place</h2>
+      <p>795 public course listings across 40 technologies. Search Python, SQL, Claude, cloud tools and more.</p>
+      <p>Direct course links, levels, estimated durations and access details. Catalogue checked 3 December 2026.</p></div>
+    <button class="btn on" id="start-datacamp">Browse 795 DataCamp courses &rarr;</button>
+  </div>
+</section>
+<section id="tracks">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Start from the job you want</h2>
+      <p>Each track filters the list to what that role actually needs. These are not marketing labels: the
+        split follows what employers ask for, which is why AI Engineer and Research share so little.</p>
+    </div>
+    <div class="tracks" id="trackgrid"></div>
+  </div>
+</section>
+
+<section id="fde">
+  <div class="wrap">
+    <div class="path-callout">
+      <span class="eyebrow">NEW LEARNING PATH &middot; 0 TO 1</span>
+      <h2>Forward Deployed Engineer</h2>
+      <p>Start with no coding background and work toward your first customer solution. Follow 12 courses,
+        tutorials and lectures in order, with a concrete deliverable at every stage.</p>
+      <div class="path-stages" aria-label="Learning path stages">
+        <span>0. Code &amp; tools</span><span>1. Customer discovery</span><span>2. Data &amp; APIs</span>
+        <span>3. Web &amp; containers</span><span>4. AI &amp; evaluation</span>
+        <span>5. Deployment depth (optional)</span><span>6. Handoff</span>
+      </div>
+      <p>Free learning materials. Some projects use paid cloud services or model APIs. Certificate conditions
+        are listed per course. This is a suggested learning sequence, with no fixed completion deadline.</p>
+      <button class="btn on" id="start-fde">Explore the FDE path &rarr;</button>
+    </div>
+  </div>
+</section>
+
+<section id="retired" style="padding-top:8px">
+  <div class="wrap">
+    <div class="alert">
+      <h3>Five exams that retired in 2026, and what replaced them</h3>
+      <p>Check the code before you book anything. Most roadmaps still circulating online send people to these.</p>
+      <table>
+        <thead><tr><th>Code</th><th>Was</th><th>Status</th><th>Take instead</th></tr></thead>
+        <tbody id="retiredrows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="degree" style="padding-top:8px">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Already on a degree? Cut what you are being taught.</h2>
+      <p>22 AI and data science programmes across six countries, with their module lists read off the
+        institution's own pages. Pick yours and the list marks what your degree already covers, so you spend
+        your own time on the gap instead of paying twice for the same material.</p>
+    </div>
+    <div class="frow" style="border:none;padding:0 0 12px">
+      <span class="lbl">Country</span><span id="ctrybtns" style="display:contents"></span>
+    </div>
+    <div class="tracks" id="unigrid"></div>
+    <div id="unipanel"></div>
+  </div>
+</section>
+
+<div class="fbar" id="courses">
+  <div class="wrap row">
+    <button class="btn pill" id="togg" aria-expanded="false">Filters</button>
+    <input class="search" id="q" type="search" placeholder="Search 992 resources" aria-label="Search courses">
+    <select class="select" id="catalog-select" aria-label="Course catalogue"><option value="all">All resources</option><option value="datacamp">DataCamp · 795 courses</option></select>
+    <span id="chips" style="display:flex;gap:6px"></span>
+    <span class="sp" style="flex:1"></span>
+    <button class="btn" id="copydone">Copy done</button>
+    <button class="btn" id="clear">Reset</button>
+  </div>
+  <div class="panel hidden" id="panel">
+    <div class="wrap">
+      <div class="frow"><span class="lbl">Cost</span>
+        <button class="btn on" data-c="all">Any</button>
+        <button class="btn" data-c="free">Free only</button>
+        <button class="btn" data-c="cert">Has certificate</button>
+        <button class="btn" data-c="core">Core only</button>
+        <button class="btn" data-c="todo">Not done</button>
+        <button class="btn" data-c="gap">Only my degree gap</button>
+      </div>
+      <div class="frow"><span class="lbl">Level</span>
+        <button class="btn on" data-l="all">Any</button>
+        <button class="btn" data-l="beginner">Beginner</button>
+        <button class="btn" data-l="intermediate">Intermediate</button>
+        <button class="btn" data-l="advanced">Advanced</button>
+        <button class="btn" data-l="unspecified">Not specified</button>
+      </div>
+      <div class="frow"><label class="lbl" for="technology">Technology</label><select class="select" id="technology"><option value="all">All technologies</option></select></div>
+      <div class="frow"><span class="lbl">Topic</span><span id="topicbtns" style="display:contents"></span></div>
+      <div class="frow"><span class="lbl">Provider</span><span id="platbtns" style="display:contents"></span></div>
+    </div>
+  </div>
+</div>
+
+<section style="padding-top:22px">
+  <div class="wrap">
+    <div id="track-note" class="catalog-note hidden"></div>
+    <div id="catalog-note" class="catalog-note hidden"></div>
+    <p class="results" id="result-count" role="status" aria-live="polite"></p>
+    <div id="list"></div>
+    <div class="pagination hidden" id="pagination" aria-label="Course pages">
+      <button class="btn" id="previous-page">&larr; Previous</button><span id="page-label"></span><button class="btn" id="next-page">Next &rarr;</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>How this list is maintained.</b> The original catalogue was checked on 12 November 2026,
+      with a certification review on 23 November. The 12 new FDE resources were checked against their
+      official pages on 3 December 2026; open their source details for prerequisites and certificate conditions.
+      The 795 DataCamp listings were imported from its <a href="https://www.datacamp.com/courses-all">public catalogue</a>
+      on 3 December. Their metadata is source-checked; they have not each received an editorial review.
+      The 26 development and security additions and the React and Next.js listings were checked on 4 December 2026.
+      Other listings retain their earlier check dates. Where marketing disagrees with terms, the terms win.</p>
+    <p><b>Nothing here is an affiliate link.</b> 194 of the 992 learning resources offer free learning access.
+      The ranking is not for sale.</p>
+    <p><b>University module lists</b> were read off each institution's own course pages where marked verified.
+      Where a programme is marked unverified, it exists and the subject coverage is an informed estimate rather
+      than a checked module mapping, usually because the module list is not published in English. Universities
+      revise modules every year.</p>
+    <p><b>Prices change and courses retire.</b> Confirm before you pay. If you find something out of date,
+      that is a bug worth reporting.</p>
+    <p style="color:#94a3b8">Backprop is an independent project. Not affiliated with, endorsed by, or sponsored
+      by any provider listed. Provider names and exam codes are used descriptively to identify their own courses.</p>
+  </div>
+</footer>
+</main>
+
+<div class="rail">
+  <div class="wrap">
+    <b id="pdone">0 / 992</b>
+    <span class="bar"><i id="pbar"></i></span>
+    <span id="pnote">Tick courses as you finish them. Progress saves in this browser.</span>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY="backprop.v1";
+let D=null, U=null, done={}, track="all", cost="all", level="all", topic="all", plat="all", q="";
+let catalog="all", technology="all", page=1;
+const PAGE_SIZE=48;
+let uni=null, country="all";
+try{ uni=localStorage.getItem("backprop.uni")||null; }catch(e){}
+try{ done=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ done={}; }
+const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(done)); }catch(e){} };
+const FREE=["free","audit","beta","freecert"];
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const toast=m=>{const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"),2000);};
+
+async function boot(){
+  try{
+    const [r,ru]=await Promise.all([fetch("./courses.json"),fetch("./universities.json")]);
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    D=await r.json();
+    U=ru.ok ? await ru.json() : {programmes:[]};
+  }catch(e){
+    document.getElementById("list").innerHTML=
+      '<div class="empty">Could not load the course list. Reload the page.</div>';
+    return;
+  }
+  const n=D.courses.length;
+  document.title="Backprop — "+n+" AI, data and technology learning resources";
+  const params=new URLSearchParams(location.search);
+  const requested=params.get("track");
+  if(requested && Object.hasOwn(D.tracks,requested)) track=requested;
+  if(params.get("catalog")==="datacamp") catalog="datacamp";
+  if(Object.hasOwn(D.platforms,params.get("provider"))) plat=params.get("provider");
+  const technologies=[...new Set(D.courses.flatMap(c=>c.technologies||[]))].sort();
+  if(technologies.includes(params.get("technology"))) technology=params.get("technology");
+  document.getElementById("technology").innerHTML='<option value="all">All technologies</option>'+
+    technologies.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join("");
+
+  const trackCards=featured=>Object.entries(D.tracks).filter(([k,v])=>!!v.featured===featured).map(([k,v])=>{
+    const c=D.courses.filter(x=>x.tracks.includes(k));
+    const f=c.filter(x=>FREE.includes(x.cost)).length;
+    return `<button class="tcard${track===k?" on":""}" data-tr="${k}" aria-pressed="${track===k}"><b>${esc(v.name)}</b><p>${esc(v.blurb)}</p>
+      <span class="n">${c.length} resources &middot; ${f} free</span></button>`;}).join("");
+  document.getElementById("trackgrid").innerHTML=trackCards(false);
+  document.getElementById("development-grid").innerHTML=trackCards(true);
+
+  document.getElementById("retiredrows").innerHTML=D.retired.map(r=>
+    `<tr><td class="c mono">${esc(r.code)}</td><td>${esc(r.name)}</td>
+     <td>${esc(r.when)}</td><td>${esc(r.instead)}</td></tr>`).join("");
+
+  document.getElementById("topicbtns").innerHTML=
+    '<button class="btn on" data-t="all">Any</button>'+
+    Object.entries(D.topics).map(([k,v])=>`<button class="btn" data-t="${k}">${esc(v)}</button>`).join("");
+  document.getElementById("platbtns").innerHTML=
+    '<button class="btn on" data-p="all">Any</button>'+
+    Object.entries(D.platforms).map(([k,v])=>`<button class="btn" data-p="${k}">${esc(v.name)}</button>`).join("");
+
+  renderUni();
+  applyAccountState();
+  render();
+}
+
+function applyAccountState(){
+  if(!D||!window.Backprop) return;
+  if(window.Backprop.user) done=window.Backprop.completed();
+  const hidden=new Set((window.Backprop.overrides||[]).filter(c=>c.hidden).map(c=>c.id));
+  D.courses=D.courses.filter(c=>!hidden.has(c.id));
+}
+window.addEventListener("backprop:ready",()=>{applyAccountState();if(D)render()});
+
+function covers(){
+  if(!uni||!U) return [];
+  const p=U.programmes[uni]; return p?p.covers:[];
+}
+
+function renderUni(){
+  if(!U||!U.programmes.length) return;
+  const countries=[...new Set(U.programmes.map(p=>p.country))].sort();
+  document.getElementById("ctrybtns").innerHTML=
+    '<button class="btn'+(country==="all"?" on":"")+'" data-ct="all">All</button>'+
+    countries.map(c=>`<button class="btn${country===c?" on":""}" data-ct="${esc(c)}">${esc(c)}</button>`).join("");
+
+  const idx=U.programmes.map((p,i)=>[p,i]).filter(([p])=>country==="all"||p.country===country);
+  document.getElementById("unigrid").innerHTML=idx.map(([p,i])=>
+    `<button class="tcard ucard${String(i)===String(uni)?" on":""}" data-uni="${i}">
+       <span class="inst">${esc(p.short)} &middot; ${esc(p.country)}</span>
+       <b>${esc(p.prog)}</b>
+       <p>${esc(p.level)} &middot; ${esc(p.length)} &middot; ${esc(p.city)}</p>
+       ${p.verified?"":'<span class="unv">modules not verified</span>'}</button>`).join("");
+
+  const pan=document.getElementById("unipanel");
+  if(uni===null||!U.programmes[uni]){ pan.innerHTML=""; return; }
+  const p=U.programmes[uni];
+  const cov=p.covers.map(k=>D.topics[k]).filter(Boolean);
+  const n=D.courses.filter(c=>p.covers.includes(c.topic)).length;
+  pan.innerHTML=`<div class="upan">
+    <h3>${esc(p.prog)}</h3>
+    <p class="sm">${esc(p.inst)} &middot; ${esc(p.city)}, ${esc(p.country)} &middot; ${esc(p.level)}, ${esc(p.length)}
+      &middot; <a href="${esc(p.url)}">course page</a></p>
+    <p class="note">${esc(p.note)}</p>
+    <div class="mods">
+      <div><h4>Core modules</h4><ul>${p.core.map(m=>`<li>${esc(m)}</li>`).join("")}</ul></div>
+      ${p.options.length?`<div><h4>Typical options</h4><ul>${p.options.map(m=>`<li>${esc(m)}</li>`).join("")}</ul></div>`:""}
+    </div>
+    <p class="note" style="margin:0"><b>Marked as covered:</b> ${cov.map(esc).join(", ")||"nothing"}.
+      That is ${n} of ${D.courses.length} courses dimmed below. Use the
+      <b>Only my degree gap</b> filter to see just what is left.
+      ${p.verified?"":"<br><b>Note:</b> this programme's module list is not verified, so treat the overlap as an estimate."}</p>
+  </div>`;
+}
+
+function visible(){
+  return D.courses.filter(c=>{
+    if(catalog!=="all" && c.catalog!==catalog) return false;
+    if(technology!=="all" && !(c.technologies||[]).includes(technology)) return false;
+    if(track!=="all" && !c.tracks.includes(track)) return false;
+    if(level!=="all" && c.level!==level) return false;
+    if(topic!=="all" && c.topic!==topic) return false;
+    if(plat!=="all" && c.platform!==plat) return false;
+    if(cost==="free" && !FREE.includes(c.cost)) return false;
+    if(cost==="cert" && !c.cert) return false;
+    if(cost==="core" && !c.core) return false;
+    if(cost==="todo" && done[c.id]) return false;
+    if(cost==="gap" && covers().includes(c.topic)) return false;
+    if(q){
+      const h=(c.name+" "+c.why+" "+D.platforms[c.platform].name+" "+D.topics[c.topic]+" "+
+        c.tracks.map(k=>D.tracks[k].name+" "+k).join(" ")+" "+(c.technologies||[]).join(" ")+" "+(c.provider_topics||[]).join(" ")).toLowerCase();
+      if(!h.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function costTag(k){
+  const cls = k==="freecert" ? "t-best" : FREE.includes(k) ? "t-free"
+            : (k==="fee"||k==="paid") ? "t-fee" : "t-sub";
+  return `<span class="t ${cls}">${esc(D.costs[k]||k)}</span>`;
+}
+
+function render(resetPage=true){
+  if(resetPage) page=1;
+  const vis=visible();
+  const path=D.tracks[track]?.stages;
+  const pages=Math.max(1,Math.ceil(vis.length/PAGE_SIZE));
+  page=Math.min(page,pages);
+  const topicOrder=Object.keys(D.topics);
+  const sorted=vis.slice().sort((a,b)=>topicOrder.indexOf(a.topic)-topicOrder.indexOf(b.topic)||(b.core-a.core)||a.name.localeCompare(b.name));
+  const shown=path?vis:sorted.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE);
+  document.getElementById("result-count").textContent=vis.length+" matching resources"+
+    (vis.length&&!path?" · Showing "+((page-1)*PAGE_SIZE+1)+"–"+Math.min(page*PAGE_SIZE,vis.length):"");
+  document.getElementById("pagination").classList.toggle("hidden",!!path||pages===1);
+  document.getElementById("page-label").textContent="Page "+page+" of "+pages;
+  document.getElementById("previous-page").disabled=page===1;
+  document.getElementById("next-page").disabled=page===pages;
+  document.getElementById("catalog-select").value=catalog;
+  document.getElementById("technology").value=technology;
+  document.querySelectorAll("[data-p]").forEach(b=>b.classList.toggle("on",b.dataset.p===plat));
+  const note=document.getElementById("catalog-note");
+  const trackNote=document.getElementById("track-note");
+  const selectedTrack=D.tracks[track];
+  trackNote.classList.toggle("hidden",!selectedTrack?.guidance);
+  trackNote.innerHTML=selectedTrack?.guidance ? `<b>${esc(selectedTrack.name)}</b><p>${esc(selectedTrack.guidance)}</p><p>Suggested learning order by Backprop. Check each resource's prerequisites and access details; unspecified levels and durations have not been estimated.</p>` : "";
+  note.classList.toggle("hidden",catalog!=="datacamp");
+  const dc=D.catalogs.datacamp;
+  note.innerHTML=`<b>${dc.count} DataCamp course listings</b><p>Public catalogue checked ${esc(dc.checked_on)}. Course metadata is from DataCamp; these additions are not individually ranked or assigned to career paths.</p><p>${esc(dc.access_note)}</p><a href="${esc(dc.source)}">View DataCamp catalogue</a> &middot; <a href="${esc(dc.pricing)}">Current plans and pricing</a>`;
+  syncLocation();
+  const byTopic={};
+  shown.forEach(c=>{ (byTopic[c.topic]=byTopic[c.topic]||[]).push(c); });
+  const order=Object.keys(D.topics).filter(k=>byTopic[k]);
+
+  const catalogue = vis.length ? order.map(k=>{
+    const items=byTopic[k].slice().sort((a,b)=>(b.core-a.core)||a.name.localeCompare(b.name));
+    const f=items.filter(x=>FREE.includes(x.cost)).length;
+    return `<div class="gh"><h3>${esc(D.topics[k])}</h3>
+        <span>${items.length} on this page &middot; ${f} free</span></div>
+      <div class="glist">${items.map(card).join("")}</div>`;
+  }).join("") : '<div class="empty"><b>Nothing matches those filters.</b><br>Try clearing one of them.</div>';
+  if(path){
+    const byId=new Map(vis.map(c=>[c.id,c]));
+    const courses=D.courses.filter(c=>c.tracks.includes(track));
+    const completed=courses.filter(c=>done[c.id]).length;
+    document.getElementById("list").innerHTML=`<div class="path-summary">
+      <h2>Forward Deployed Engineer: 0 to 1</h2>
+      <p>${completed} / ${courses.length} resources complete &middot; ${vis.length} shown with current filters</p>
+      <p>Follow the stages in order. Milestones are suggested portfolio work by Backprop, separate from provider assessments.</p>
+      <p>Checked 3 December 2026. All learning materials are free; project infrastructure and optional credentials may cost extra.</p>
+      </div>`+(vis.length ? path.map((stage,i)=>{
+        const items=stage.courses.map(id=>byId.get(id)).filter(Boolean);
+        if(!items.length) return "";
+        const count=stage.courses.filter(id=>done[id]).length;
+        return `<div class="gh"><h3>${i}. ${esc(stage.name)}</h3><span>${count} / ${stage.courses.length}${stage.optional?" &middot; optional":""}</span></div>
+          <p class="stage-note">${esc(stage.intro)}</p><div class="glist">${items.map(card).join("")}</div>
+          <p class="milestone"><b>Build before moving on:</b> ${esc(stage.deliverable)}</p>`;
+      }).join("") : '<div class="empty"><b>No path courses match these filters.</b><br>Clear a filter to see the learning sequence.</div>');
+  }else document.getElementById("list").innerHTML=catalogue;
+
+  const progressCourses=D.courses.filter(c=>(track==="all"||c.tracks.includes(track))&&(catalog==="all"||c.catalog===catalog));
+  const total=progressCourses.length, d=progressCourses.filter(c=>done[c.id]).length;
+  document.getElementById("pdone").textContent=d+" / "+total;
+  document.getElementById("pbar").style.width=(total?d/total*100:0)+"%";
+  document.getElementById("pnote").textContent = d===0
+    ? "Tick courses as you finish them. Progress saves "+(window.Backprop?.user?"to your account.":"in this browser.")
+    : Math.round(d/total*100)+"% complete in this collection. "+vis.length+" courses shown.";
+
+  const ch=[];
+  if(catalog!=="all") ch.push(["catalog","DataCamp catalogue"]);
+  if(technology!=="all") ch.push(["technology",technology]);
+  if(track!=="all") ch.push(["tr",D.tracks[track].name]);
+  if(cost!=="all")  ch.push(["c",{free:"Free only",cert:"Has certificate",core:"Core only",todo:"Not done",gap:"My degree gap"}[cost]]);
+  if(uni!==null && U && U.programmes[uni]) ch.push(["u",U.programmes[uni].short+" "+U.programmes[uni].level]);
+  if(level!=="all") ch.push(["l",level[0].toUpperCase()+level.slice(1)]);
+  if(topic!=="all") ch.push(["t",D.topics[topic]]);
+  if(plat!=="all")  ch.push(["p",D.platforms[plat].name]);
+  document.getElementById("chips").innerHTML=ch.map(([k,v])=>
+    `<span class="chip"><b>${esc(v)}</b><button class="mini" data-x="${k}" aria-label="Clear ${esc(v)}">&times;</button></span>`).join("");
+}
+
+function card(c){
+  const p=D.platforms[c.platform].name;
+  const cov=covers().includes(c.topic);
+  return `<div class="c ${done[c.id]?"done":""} ${cov?"covered":""}">
+    <input class="cb" type="checkbox" data-id="${c.id}" ${done[c.id]?"checked":""}
+      aria-label="Mark ${esc(c.name)} complete">
+    <div class="cbody">
+      <div class="cn">${c.core?'<span class="t t-core">CORE</span> ':""}<a href="${esc(c.url)}">${esc(c.name)}</a></div>
+      <p class="cwhy">${esc(c.why)}</p>
+      <div class="meta">
+        <span class="t t-plat">${esc(p)}</span>
+        <span class="t t-top">${esc(D.topics[c.topic])}</span>
+        <span class="t t-lvl">${c.level==="unspecified"?"Level not specified":esc(c.level)}</span>
+        ${(c.technologies||[]).map(t=>`<span class="t t-lvl">${esc(t)}</span>`).join("")}
+        ${costTag(c.cost)}
+        ${c.cert?`<span class="t t-cert">${esc(c.certificate_type||"CERTIFICATE")}</span>`:""}
+        ${cov?'<span class="t t-cov">YOUR DEGREE COVERS THIS</span>':""}
+        <span class="hrs">${esc(c.hours)}</span>
+        ${c.resource_type?`<span class="t t-lvl">${esc(c.resource_type)}</span>`:""}
+      </div>
+      <div class="url"><code>${esc(c.url.replace(/^https?:\/\//,""))}</code>
+        <button class="mini" data-cp="${esc(c.url)}">Copy link</button>
+        <button class="mini" data-save-course="${esc(c.id)}">Save to dashboard</button></div>
+      ${c.verified_on?`<details class="verification"><summary>Source checked ${esc(c.verified_on)} &middot; access &amp; prerequisites</summary>
+        <p><b>Before you start:</b> ${esc(c.prerequisites)}</p>
+        <p><b>Cost:</b> ${esc(c.cost_note)}</p><p><b>Certificate:</b> ${esc(c.certificate_note)}</p>
+        <p><b>Official sources:</b> ${c.sources.map((url,i)=>`<a href="${esc(url)}">${i===0?"Course page":"Supporting details"}</a>`).join(" &middot; ")}</p>
+        </details>`:""}
+      ${c.catalog==="datacamp"?`<details class="verification"><summary>Catalogue checked ${esc(D.catalogs.datacamp.checked_on)} &middot; course details</summary>
+        <p>DataCamp topics: ${c.provider_topics.map(esc).join(", ")}. Durations are provider estimates. Check the course page for prerequisites and the full syllabus.</p>
+        <p>${esc(D.catalogs.datacamp.access_note)}</p><p>${esc(D.catalogs.datacamp.certificate_note)}</p>
+        <p><a href="${esc(c.url)}">Course page</a> &middot; <a href="${esc(D.catalogs.datacamp.source)}">Catalogue source</a> &middot; <a href="${esc(D.catalogs.datacamp.certificate_source)}">Completion awards</a></p></details>`:""}
+    </div></div>`;
+}
+
+/* ---------- events ---------- */
+const panel=document.getElementById("panel"), togg=document.getElementById("togg");
+togg.onclick=()=>{ const open=panel.classList.contains("hidden");
+  panel.classList.toggle("hidden",!open); togg.setAttribute("aria-expanded",open?"true":"false"); };
+
+function setGroup(sel,attr,val,fn){
+  document.querySelectorAll(sel).forEach(b=>b.classList.toggle("on",b.dataset[attr]===val));
+  fn(val); render();
+}
+
+function selectTrack(value){
+  track=value;
+  if(value!=="all") catalog=technology=plat="all";
+  document.querySelectorAll("[data-tr]").forEach(b=>{
+    b.classList.toggle("on",b.dataset.tr===track);
+    b.setAttribute("aria-pressed",String(b.dataset.tr===track));
+  });
+}
+
+function syncLocation(){
+  const url=new URL(location.href);
+  for(const [key,value] of Object.entries({track,catalog,provider:plat,technology}))
+    value==="all" ? url.searchParams.delete(key) : url.searchParams.set(key,value);
+  history.replaceState(null,"",url);
+}
+
+document.getElementById("start-datacamp").onclick=()=>{
+  document.getElementById("clear").onclick();
+  catalog="datacamp"; render();
+  document.getElementById("courses").scrollIntoView({block:"start"});
+};
+document.getElementById("catalog-select").onchange=e=>{catalog=e.target.value;render();};
+document.getElementById("technology").onchange=e=>{technology=e.target.value;render();};
+function turnPage(delta){page+=delta;render(false);document.getElementById("courses").scrollIntoView({block:"start"});}
+document.getElementById("previous-page").onclick=()=>turnPage(-1);
+document.getElementById("next-page").onclick=()=>turnPage(1);
+
+document.getElementById("start-fde").onclick=()=>{
+  document.getElementById("clear").onclick();
+  panel.classList.add("hidden"); togg.setAttribute("aria-expanded","false");
+  selectTrack("fde"); render();
+  document.getElementById("courses").scrollIntoView({block:"start"});
+};
+
+document.addEventListener("click",async e=>{
+  const cp=e.target.closest("[data-cp]");
+  if(cp){ e.preventDefault();
+    try{ await navigator.clipboard.writeText(cp.dataset.cp); toast("Link copied"); }
+    catch(err){ toast("Select the address and copy it"); } return; }
+
+  const ct=e.target.closest("[data-ct]");
+  if(ct){ country=ct.dataset.ct; renderUni(); return; }
+
+  const un=e.target.closest("[data-uni]");
+  if(un){ const k=un.dataset.uni; uni = String(uni)===String(k) ? null : k;
+    try{ uni===null?localStorage.removeItem("backprop.uni"):localStorage.setItem("backprop.uni",uni); }catch(err){}
+    renderUni(); render(); return; }
+
+  const tr=e.target.closest("[data-tr]");
+  if(tr){ const k=tr.dataset.tr; selectTrack(track===k ? "all" : k);
+    render(); document.getElementById("courses").scrollIntoView({block:"start"}); return; }
+
+  const bc=e.target.closest("[data-c]"); if(bc) return setGroup("[data-c]","c",bc.dataset.c,v=>cost=v);
+  const bl=e.target.closest("[data-l]"); if(bl) return setGroup("[data-l]","l",bl.dataset.l,v=>level=v);
+  const bt=e.target.closest("[data-t]"); if(bt) return setGroup("[data-t]","t",bt.dataset.t,v=>topic=v);
+  const bp=e.target.closest("[data-p]"); if(bp) return setGroup("[data-p]","p",bp.dataset.p,v=>plat=v);
+
+  const x=e.target.closest("[data-x]");
+  if(x){ const k=x.dataset.x;
+    if(k==="catalog") catalog="all";
+    if(k==="technology") technology="all";
+    if(k==="tr") selectTrack("all");
+    if(k==="u"){ uni=null; try{ localStorage.removeItem("backprop.uni"); }catch(err){} renderUni(); }
+    if(k==="c")  setGroup("[data-c]","c","all",v=>cost=v);
+    if(k==="l")  setGroup("[data-l]","l","all",v=>level=v);
+    if(k==="t")  setGroup("[data-t]","t","all",v=>topic=v);
+    if(k==="p")  setGroup("[data-p]","p","all",v=>plat=v);
+    render(); }
+});
+
+document.addEventListener("change",async e=>{
+  const id=e.target.dataset.id; if(!id) return;
+  const previous=!!done[id];
+  if(window.Backprop?.user){
+    e.target.disabled=true;
+    try{await window.Backprop.setCourseStatus(id,e.target.checked)}
+    catch(err){e.target.checked=previous;e.target.disabled=false;toast("Could not save your progress. Please try again.");return}
+  }
+  if(e.target.checked) done[id]=1; else delete done[id];
+  if(!window.Backprop?.user)save(); render(false);
+});
+
+let qt; document.getElementById("q").addEventListener("input",e=>{
+  clearTimeout(qt); qt=setTimeout(()=>{ q=e.target.value.trim().toLowerCase(); render(); },140); });
+
+document.getElementById("clear").onclick=()=>{
+  clearTimeout(qt);
+  selectTrack("all"); cost=level=topic=plat=catalog=technology="all"; q=""; document.getElementById("q").value="";
+  uni=null; country="all"; try{ localStorage.removeItem("backprop.uni"); }catch(e){} renderUni();
+  document.querySelectorAll("[data-tr]").forEach(b=>b.classList.remove("on"));
+  [["[data-c]","c"],["[data-l]","l"],["[data-t]","t"],["[data-p]","p"]].forEach(([s,a])=>
+    document.querySelectorAll(s).forEach(b=>b.classList.toggle("on",b.dataset[a]==="all")));
+  render(); toast("Filters cleared");
+};
+
+document.getElementById("copydone").onclick=async()=>{
+  const d=D.courses.filter(c=>done[c.id]);
+  const txt=d.length ? "Completed:\n"+d.map(c=>"- "+c.name+" ("+D.platforms[c.platform].name+")").join("\n")
+                     : "Nothing ticked yet.";
+  try{ await navigator.clipboard.writeText(txt); toast(d.length+" completed courses copied"); }
+  catch(e){ toast("Copy blocked by the browser"); }
+};
+
+boot();
+</script>
+<div id="app-toast" role="status" aria-live="polite" style="position:fixed;bottom:64px;left:50%;transform:translateX(-50%);background:#112a29;color:white;padding:0 16px;border-radius:8px;z-index:90"></div>
+<script type="module" src="/assets/app.js"></script>
+</body>
+</html>

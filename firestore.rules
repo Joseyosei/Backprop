@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function verified() { return request.auth != null && request.auth.token.email_verified == true; }
+    function owner(uid) { return verified() && request.auth.uid == uid; }
+    function admin() {
+      return verified() && exists(/databases/$(database)/documents/adminAccess/$(request.auth.token.email.lower()))
+        && get(/databases/$(database)/documents/adminAccess/$(request.auth.token.email.lower())).data.enabled == true;
+    }
+    function profileValid() {
+      return request.resource.data.keys().hasOnly(['name','email','focus','createdAt','updatedAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 80
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.focus is string && request.resource.data.focus.size() <= 50
+        && request.resource.data.updatedAt == request.time;
+    }
+    // The project owner creates adminAccess records in the console. Clients cannot grant roles.
+    match /adminAccess/{email} {
+      allow get: if verified() && email == request.auth.token.email.lower();
+      allow list, write: if false;
+    }
+    match /userProfiles/{uid} {
+      allow get: if owner(uid) || admin();
+      allow list: if admin();
+      allow create: if owner(uid) && profileValid() && request.resource.data.createdAt == request.time;
+      allow update: if owner(uid) && profileValid()
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','focus','updatedAt']);
+      allow delete: if false;
+    }
+    match /courseProgress/{uid}/courses/{courseId} {
+      allow read, delete: if owner(uid);
+      allow create, update: if owner(uid) && courseId.matches('^[a-zA-Z0-9_-]{1,100}$')
+        && request.resource.data.keys().hasOnly(['status','updatedAt'])
+        && request.resource.data.status in ['saved','learning','completed']
+        && request.resource.data.updatedAt == request.time;
+    }
+    match /catalogOverrides/{courseId} {
+      allow read: if true;
+      allow create, update: if admin() && courseId.matches('^[a-zA-Z0-9_-]{1,100}$')
+        && request.resource.data.keys().hasOnly(['hidden','featured','updatedBy','updatedAt'])
+        && request.resource.data.hidden is bool && request.resource.data.featured is bool
+        && request.resource.data.updatedBy == request.auth.uid && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+    match /adminAudit/{id} {
+      allow read: if admin();
+      allow create: if admin() && request.resource.data.keys().hasOnly(['courseId','action','actor','createdAt'])
+        && request.resource.data.courseId is string && request.resource.data.courseId.size() <= 100
+        && request.resource.data.action is string && request.resource.data.action.size() <= 100
+        && request.resource.data.actor == request.auth.uid && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

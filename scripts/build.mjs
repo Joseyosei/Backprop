@@ -1,0 +1,27 @@
+import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {build} from 'esbuild';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const read=p=>readFile(resolve(root,p),'utf8');
+await mkdir(resolve(root,'dist/assets'),{recursive:true});
+const data=JSON.parse(await read('courses.json')),unis=JSON.parse(await read('universities.json'));
+let catalogue=await read('courses.html');
+const start=catalogue.indexOf('async function boot(){');
+const end=catalogue.indexOf('  const n=D.courses.length;',start);
+if(start<0||end<start)throw new Error('Catalogue boot marker missing');
+const scriptJSON=v=>JSON.stringify(v).replaceAll('<','\\u003c');
+catalogue=catalogue.slice(0,start)+`function boot(){\n  D=${scriptJSON(data)}; U=${scriptJSON(unis)};\n`+catalogue.slice(end);
+await writeFile(resolve(root,'dist/courses.html'),catalogue);
+for(const p of ['index.html','account.html','privacy.html','logo.svg','courses.json','universities.json','assets/site.css'])await copyFile(resolve(root,p),resolve(root,'dist',p));
+let config=JSON.parse(await read('config.public.json'));
+try{config=JSON.parse(await read('config.local.json'))}catch(error){if(error.code!=='ENOENT')throw error}
+if(process.env.FIREBASE_WEB_CONFIG)config.firebase=JSON.parse(process.env.FIREBASE_WEB_CONFIG);
+const allowed=['apiKey','authDomain','projectId','appId','messagingSenderId','storageBucket'];
+if(Object.keys(config.firebase||{}).some(k=>!allowed.includes(k)))throw new Error('Unexpected Firebase configuration field; never publish service credentials');
+await writeFile(resolve(root,'dist/config.json'),JSON.stringify({firebase:config.firebase||{}},null,2)+'\n');
+await build({entryPoints:[resolve(root,'assets/app.js')],outfile:resolve(root,'dist/assets/app.js'),bundle:true,minify:true,format:'esm',target:['es2022'],legalComments:'eof'});
+const manifest=JSON.parse(await read('vercel.json'));
+delete manifest.buildCommand;delete manifest.outputDirectory;
+await writeFile(resolve(root,'dist/vercel.json'),JSON.stringify(manifest,null,2)+'\n');
+console.log(`Built landing, accounts and ${data.courses.length} catalogue resources. Account service ${config.firebase?.projectId?'configured':'awaiting configuration'}.`);

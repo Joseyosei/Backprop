@@ -1,0 +1,10 @@
+{
+  "firebase": {
+    "apiKey": "AIzaSyAfvmCHIE_dfO-uwp5PCcw14iiINUFvkiE",
+    "authDomain": "backprop-d7520.firebaseapp.com",
+    "projectId": "backprop-d7520",
+    "appId": "1:726466458089:web:687f2874220ddd471c5b78",
+    "messagingSenderId": "726466458089",
+    "storageBucket": "backprop-d7520.firebasestorage.app"
+  }
+}

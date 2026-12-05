@@ -112,8 +112,9 @@ ntop = len(d["topics"])
 nuni = len(u["programmes"])
 
 html = (root / "index.html").read_text(encoding="utf-8")
+catalogue_html = (root / "courses.html").read_text(encoding="utf-8")
 readme = (root / "README.md").read_text(encoding="utf-8")
-for label, text in (("index.html", html), ("README.md", readme)):
+for label, text in (("index.html", html), ("courses.html", catalogue_html), ("README.md", readme)):
     for num, what in ((n, "course count"), (nfree, "free count"), (nplat, "provider count")):
         if str(num) not in text:
             problems.append(f"{label}: {what} {num} not found, counts may be stale")

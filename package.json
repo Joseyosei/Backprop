@@ -1,0 +1,22 @@
+{
+  "name": "backprop-school",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/accounts.test.mjs && node tests/catalog_ui.test.cjs",
+    "preview": "node scripts/preview.mjs"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "esbuild": "0.28.2",
+    "jsdom": "31.0.1"
+  },
+  "dependencies": {
+    "firebase": "13.4.0"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "1.14.7"
+  }
+}

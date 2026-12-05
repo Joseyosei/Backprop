@@ -6,3 +6,9 @@ node_modules/
 site.html
 index-standalone.html
 courses.deploy.json
+.env
+.env.*
+!.env.example
+config.local.json
+*-debug.log
+.firebase/
