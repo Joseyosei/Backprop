@@ -6,7 +6,15 @@ import {validCourseId,STATUSES} from './core.js';
 export class AccountStore{
   constructor(config){const app=initializeApp(config);this.auth=getAuth(app);this.db=getFirestore(app)}
   get user(){return this.auth.currentUser}
-  async ready(){await this.auth.authStateReady();return this.user}
+  async ready(){
+    await this.auth.authStateReady();
+    const user=this.user;
+    if(user?.emailVerified){
+      const token=await user.getIdTokenResult();
+      if(token.claims.email_verified!==true)await user.getIdToken(true);
+    }
+    return this.user;
+  }
   watchSession(callback){return onIdTokenChanged(this.auth,callback)}
   async signup(name,email,password){
     const {user}=await createUserWithEmailAndPassword(this.auth,email,password);
