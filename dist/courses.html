@@ -6,59 +6,23 @@
 <title>Backprop — AI, data and technology courses</title>
 <meta name="description" content="Explore 992 learning resources from 38 providers, including all 795 courses in DataCamp's public catalogue. 194 offer free learning access. Follow the Forward Deployed Engineer path from 0 to 1.">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 <style>
   :root{
-    --ink:#0e1726; --body:#243246; --mute:#64748b; --line:#e2e8f0; --soft:#f6f8fb;
-    --card:#fff; --mint:#5be7a9; --blue:#2f7df6; --deep:#0e1726;
+    --body:var(--text); --mute:var(--muted); --soft:#eaf0ea; --card:white; --blue:var(--forest); --deep:var(--forest);
     --warnbg:#fff8e8; --warnln:#e8c979; --warnink:#6b4e05;
     --okbg:#e8f8f0; --okink:#0b6b43; --feeink:#8a4b00; --feebg:#fdf0e0;
     --r:12px; --shadow:0 1px 2px rgba(14,23,38,.05),0 8px 24px -12px rgba(14,23,38,.12);
   }
-  *{box-sizing:border-box}
-  html{scroll-behavior:auto}
-  body{margin:0;background:#fff;color:var(--body);font:15px/1.6 Inter,system-ui,-apple-system,sans-serif;
-    -webkit-font-smoothing:antialiased}
-  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-  a{color:var(--blue);text-decoration:none}
-  a:hover{text-decoration:underline}
-  h1,h2,h3{color:var(--ink);margin:0;letter-spacing:-.02em}
-
-  /* ---------- nav ---------- */
-  nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);
-    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;align-items:center;gap:14px;height:62px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:var(--ink);
-    letter-spacing:-.03em}
-  .brand img{width:30px;height:30px;border-radius:7px;display:block}
-  .brand span i{font-style:normal;color:var(--mute);font-weight:500}
-  nav .sp{flex:1}
-  .nlink{font-size:13.5px;color:var(--mute);font-weight:500;white-space:nowrap}
-  .nlink:hover{color:var(--ink);text-decoration:none}
-  @media(max-width:720px){ .nlink.hide{display:none} }
-
-  /* ---------- hero ---------- */
-  header{background:
-      radial-gradient(900px 420px at 88% -8%,rgba(91,231,169,.16),transparent 62%),
-      radial-gradient(760px 380px at 4% 0%,rgba(47,137,246,.14),transparent 58%),
-      var(--deep);
-    color:#fff;padding:62px 0 54px}
-  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;
-    letter-spacing:.06em;text-transform:uppercase;color:#9fe8c6;background:rgba(91,231,169,.12);
-    border:1px solid rgba(91,231,169,.3);padding:5px 11px;border-radius:99px}
-  header h1{color:#fff;font-size:clamp(30px,5vw,47px);line-height:1.08;margin:18px 0 0;max-width:19ch;
-    font-weight:800}
-  header h1 em{font-style:normal;background:linear-gradient(100deg,var(--mint),var(--blue));
-    -webkit-background-clip:text;background-clip:text;color:transparent}
-  header p.lede{color:#b7c4d8;font-size:17px;max-width:62ch;margin:18px 0 0}
-  .stats{display:flex;flex-wrap:wrap;gap:30px;margin-top:30px}
-  .stats div b{display:block;font-size:27px;font-weight:800;color:#fff;line-height:1.1;
-    font-variant-numeric:tabular-nums}
-  .stats div span{font-size:12.5px;color:#93a3bb}
-
+  .wrap{max-width:1240px;width:calc(100% - 64px);margin-inline:auto}
+  .catalog-intro{padding-block:clamp(40px,6vw,90px);display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:clamp(30px,7vw,100px)}
+  .catalog-intro h1{font-size:clamp(3.2rem,6vw,5.8rem);line-height:1.04;letter-spacing:-.06em;margin:18px 0}
+  .catalog-intro h1 span{display:block;color:#637f69}
+  .catalog-links{background:#e8efe8;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,4vw,42px)}
+  .catalog-links a{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid #cedbd1;color:var(--forest);font-weight:600}
+  .catalog-links a:last-child{border-bottom:0}
+  .catalog-links a::after{content:"↗"}
+  @media(max-width:760px){.catalog-intro{grid-template-columns:1fr}.wrap{width:calc(100% - 36px)}}
   /* ---------- sections ---------- */
   section{padding:46px 0}
   .shead{margin-bottom:20px}
@@ -78,7 +42,7 @@
   .tcard .n{margin-top:9px;font-size:11.5px;font-weight:700;color:var(--blue)}
   #fde{scroll-margin-top:78px;padding-top:0}
   .path-callout{border:1px solid #a8dec7;border-radius:var(--r);padding:24px;
-    background:linear-gradient(120deg,#edf9f3,#f2f6fe)}
+    background:var(--soft)}
   .path-callout h2{font-size:24px}
   .path-callout p{max-width:80ch;font-size:14px}
   .path-callout .eyebrow{color:var(--okink);font-size:12px;font-weight:700;letter-spacing:.05em}
@@ -106,8 +70,8 @@
   .alert td.c{font-weight:700;color:var(--warnink);white-space:nowrap}
 
   /* ---------- filter bar ---------- */
-  .fbar{position:sticky;top:62px;z-index:30;background:rgba(255,255,255,.95);
-    backdrop-filter:blur(8px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);scroll-margin-top:62px}
+  .fbar{position:sticky;top:82px;z-index:15;background:rgba(255,255,255,.95);
+    backdrop-filter:blur(8px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);scroll-margin-top:82px}
   .fbar .row{display:flex;align-items:center;gap:8px;height:54px;overflow-x:auto;scrollbar-width:none}
   .fbar .row::-webkit-scrollbar{display:none}
   button.btn{font:inherit;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;
@@ -216,43 +180,25 @@
     opacity:0;pointer-events:none;transition:.24s;z-index:60}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   .hidden{display:none !important}
+  @media(max-width:720px){.fbar{top:70px;scroll-margin-top:70px}}
 </style>
 </head>
 <body data-page="catalogue">
 
-<nav>
-  <div class="wrap">
-    <a class="brand" href="/"><img src="/logo.svg" alt=""><span>Backprop<i>.school</i></span></a>
-    <span class="sp"></span>
-    <a class="nlink hide" href="#tracks">Tracks</a>
-    <a class="nlink hide" href="#development">Build &amp; secure</a>
-    <a class="nlink" href="#fde">FDE 0 &rarr; 1</a>
-    <a class="nlink hide" href="#retired">Retired exams</a>
-    <a class="nlink hide" href="#degree">Your degree</a>
-    <a class="nlink" href="#courses">All 992</a>
-    <span data-account-nav style="display:flex;gap:12px;font-size:13px"><a href="/login">Log in</a><a href="/signup">Sign up</a></span>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="container header-inner"><a class="brand" href="/"><img src="/logo.svg" alt="">Backprop<span>.school</span></a><nav aria-label="Main navigation"><a href="/courses" aria-current="page">Explore courses</a><a class="desktop-link" href="/#paths">Learning paths</a><a class="desktop-link" href="/#how-it-works">How it works</a></nav><div class="header-account" data-account-nav><a href="/login">Log in</a><a class="button button-small" href="/signup">Get started</a></div></div></header>
+<main id="main">
+<div class="catalog-intro container" id="top">
+  <div><p class="eyebrow"><span class="small-mark"></span> Course catalogue</p>
+    <h1>Build your <span>next skill.</span></h1>
+    <p class="hero-lede">Explore courses in software, AI and security. Choose a learning path or search for a specific tool.</p>
+    <a class="button" href="#courses">Browse all courses</a>
+    <div class="hero-proof"><span><b>992</b> learning resources</span><span><b>194</b> free to learn</span><span><b>38</b> providers</span></div>
   </div>
-</nav>
-
-<header id="top">
-  <div class="wrap">
-    <span class="kicker">New: mobile, web, system design &amp; security &middot; 4 December 2026</span>
-    <h1>Build your next skill. <em>Find your next step.</em></h1>
-    <p class="lede">992 courses and learning resources across 38 providers, including DataCamp's full public
-      catalogue. Build iOS and Android apps, learn frontend and backend development, and explore system design and cybersecurity.
-      194 offer free learning access. Filter by your degree to find the gaps in what you are already learning.</p>
-    <div class="stats">
-      <div><b>992</b><span>learning resources</span></div>
-      <div><b>194</b><span>free learning access</span></div>
-      <div><b>795</b><span>DataCamp courses</span></div>
-      <div><b>38</b><span>providers</span></div>
-      <div><b>22</b><span>degrees mapped</span></div>
-      <div><b>5</b><span>retired exams flagged</span></div>
-    </div>
-  </div>
-</header>
-
-<main>
+  <nav class="catalog-links" aria-label="Catalogue sections"><h2>Explore by interest</h2>
+    <a href="#development">Build apps and systems</a><a href="#tracks">Browse career tracks</a><a href="#fde">Forward deployed engineering</a><a href="#datacamp">DataCamp catalogue</a><a href="#degree">Match your degree</a><a href="#retired">Check retired exams</a>
+  </nav>
+</div>
 <section id="development" style="padding-bottom:0">
   <div class="wrap">
     <div class="shead">
