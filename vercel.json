@@ -3,15 +3,15 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/login", "destination": "/account.html" },
-    { "source": "/signup", "destination": "/account.html" },
-    { "source": "/forgot-password", "destination": "/account.html" },
-    { "source": "/reset-password", "destination": "/account.html" },
-    { "source": "/auth/callback", "destination": "/account.html" },
-    { "source": "/auth/action", "destination": "/account.html" },
-    { "source": "/dashboard", "destination": "/account.html" },
-    { "source": "/settings", "destination": "/account.html" },
-    { "source": "/admin", "destination": "/account.html" }
+    { "source": "/login", "destination": "/account" },
+    { "source": "/signup", "destination": "/account" },
+    { "source": "/forgot-password", "destination": "/account" },
+    { "source": "/reset-password", "destination": "/account" },
+    { "source": "/auth/callback", "destination": "/account" },
+    { "source": "/auth/action", "destination": "/account" },
+    { "source": "/dashboard", "destination": "/account" },
+    { "source": "/settings", "destination": "/account" },
+    { "source": "/admin", "destination": "/account" }
   ],
   "headers": [
     { "source": "/(.*)", "headers": [

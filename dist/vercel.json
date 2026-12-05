@@ -3,39 +3,39 @@
   "rewrites": [
     {
       "source": "/login",
-      "destination": "/account.html"
+      "destination": "/account"
     },
     {
       "source": "/signup",
-      "destination": "/account.html"
+      "destination": "/account"
     },
     {
       "source": "/forgot-password",
-      "destination": "/account.html"
+      "destination": "/account"
     },
     {
       "source": "/reset-password",
-      "destination": "/account.html"
+      "destination": "/account"
     },
     {
       "source": "/auth/callback",
-      "destination": "/account.html"
+      "destination": "/account"
     },
     {
       "source": "/auth/action",
-      "destination": "/account.html"
+      "destination": "/account"
     },
     {
       "source": "/dashboard",
-      "destination": "/account.html"
+      "destination": "/account"
     },
     {
       "source": "/settings",
-      "destination": "/account.html"
+      "destination": "/account"
     },
     {
       "source": "/admin",
-      "destination": "/account.html"
+      "destination": "/account"
     }
   ],
   "headers": [
