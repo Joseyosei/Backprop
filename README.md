@@ -2,7 +2,7 @@
 
 A map of AI, data and technology courses, with curated career paths and sourced catalogue metadata.
 
-**992 learning resources across 38 providers. 194 offer free learning access. 22 university programmes mapped.**
+**997 learning resources across 38 providers. 199 offer free learning access. 22 university programmes mapped.**
 
 Includes **all 795 courses in DataCamp's public catalogue**, checked on 3 December 2026.
 Browse `/?catalog=datacamp#courses`, filter by 40 technologies, or search by title and topic.
@@ -50,6 +50,10 @@ aggregators do not bother doing:
 | DP-100 | Azure Data Scientist Associate | Retired 1 Jun 2026 | AI-300 |
 | MLS-C01 | AWS ML Specialty | Last exam 31 Mar 2026 | AWS ML Engineer Associate |
 | MLA-C01 | AWS ML Engineer Associate v1 | Last English exam 28 Sep 2026 | MLA-C02 |
+
+## Hugging Face learning resources
+
+Checked the official [Hugging Face Learn index](https://huggingface.co/learn) on 23 December 2026. All 13 listed offerings are represented, including the five newly added courses: Context, Training Agents, Robotics, ML for Games and ML for 3D. Existing IDs and progress remain intact. MCP and portfolio resources are separately retained. Browse `/courses?provider=hf#courses`. Learning materials are free to read; paid training jobs, external APIs, compute or hardware may apply, and certificates vary by course.
 
 ## Providers covered
 
@@ -191,7 +195,7 @@ Update page/README counts and the dated changelog after a refresh.
 
 ## No affiliate links
 
-194 of the 992 resources offer free learning access. The ranking is not for sale.
+199 of the 997 resources offer free learning access. The ranking is not for sale.
 
 ## Changelog
 
