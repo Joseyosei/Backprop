@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-23",
  "platforms": {
   "dc": {
    "name": "DataCamp",
@@ -196,7 +196,9 @@
   "backend": "Backend development",
   "frontend": "Frontend development",
   "architecture": "System architecture & design",
-  "cybersecurity": "Security & cybersecurity"
+  "cybersecurity": "Security & cybersecurity",
+  "robotics": "Robotics and physical AI",
+  "3d": "3D machine learning"
  },
  "tracks": {
   "aie": {
@@ -476,7 +478,7 @@
    "hours": "5 chapters",
    "core": true,
    "cert": true,
-   "url": "https://huggingface.co/agents-course",
+   "url": "https://huggingface.co/learn/agents-course/unit0/introduction",
    "why": "Free and certified. Agent fundamentals (tools, thoughts, actions, observations), then the same patterns in smolagents, LangGraph and LlamaIndex, real use cases, and a final assignment building an agent for the GAIA benchmark. ITOL's curriculum has no agent content at all.",
    "phase": 2,
    "level": "intermediate",
@@ -1106,7 +1108,7 @@
    "hours": "short",
    "core": true,
    "cert": true,
-   "url": "https://huggingface.co/learn",
+   "url": "https://huggingface.co/learn/smol-course/unit0/1",
    "why": "Free and certified. Post-training and fine-tuning small models on your own data. This is the fine-tuning ITOL mentions in one bullet of its sentiment project, taught as its own subject.",
    "phase": 3,
    "level": "intermediate",
@@ -1289,7 +1291,7 @@
    "hours": "multi-unit",
    "core": false,
    "cert": false,
-   "url": "https://huggingface.co/learn",
+   "url": "https://huggingface.co/learn/diffusion-course/unit0/1",
    "why": "Free. Diffusion theory, then generating images and audio with the Diffusers library, up to fine-tuning Stable Diffusion. Optional unless generative media is a direction you want.",
    "phase": 3,
    "level": "intermediate",
@@ -1502,7 +1504,7 @@
    "hours": "multi-unit",
    "core": false,
    "cert": false,
-   "url": "https://huggingface.co/learn",
+   "url": "https://huggingface.co/learn/computer-vision-course/unit0/welcome/welcome",
    "why": "Free. Computer vision with models and libraries from the HF ecosystem. Pairs directly with your AI and Machine Vision core module and gives you a practical counterpart to the theory.",
    "phase": 4,
    "level": "intermediate",
@@ -2111,7 +2113,7 @@
    "hours": "reference",
    "core": false,
    "cert": false,
-   "url": "https://huggingface.co/learn",
+   "url": "https://huggingface.co/learn/cookbook/index",
    "why": "Free. Practical notebooks by AI builders covering real implementations. Use it as the reference you work from while building, not as a course to finish.",
    "phase": 7,
    "level": "intermediate",
@@ -23554,6 +23556,143 @@
    "cost_note": "Microsoft Learn training is free. The related SC-900 certification exam is separate and paid.",
    "certificate_note": "Completing this learning path does not award the SC-900 certification.",
    "resource_type": "Learning path"
+  },
+  {
+   "id": "hf-context",
+   "name": "Hugging Face Context Course",
+   "platform": "hf",
+   "topic": "agt",
+   "cost": "free",
+   "hours": "self-paced",
+   "core": false,
+   "cert": true,
+   "url": "https://huggingface.co/learn/context-course/unit0/introduction",
+   "why": "Build context for coding agents with skills, MCP, context management and agent workflows.",
+   "phase": 0,
+   "level": "intermediate",
+   "tracks": [
+    "aie",
+    "prod"
+   ],
+   "verified_on": "2026-12-23",
+   "sources": [
+    "https://huggingface.co/learn/context-course/unit0/introduction",
+    "https://huggingface.co/learn"
+   ],
+   "prerequisites": "Knowledge of basic coding and an agent tool; see setup.",
+   "cost_note": "Free course reading; optional external tools, model hosting or compute may cost extra.",
+   "certificate_note": "Fundamentals or full context engineering certificate after the required quizzes and capstone.",
+   "resource_type": "Course"
+  },
+  {
+   "id": "hf-training-agents",
+   "name": "Hugging Face Training Agents Course",
+   "platform": "hf",
+   "topic": "eval",
+   "cost": "free",
+   "hours": "self-paced",
+   "core": false,
+   "cert": true,
+   "url": "https://huggingface.co/learn/training-agents-course/unit0/introduction",
+   "why": "Study post-training agents through supervised fine-tuning, distillation, reinforcement learning and evaluation.",
+   "phase": 0,
+   "level": "advanced",
+   "tracks": [
+    "mle",
+    "res"
+   ],
+   "verified_on": "2026-12-23",
+   "sources": [
+    "https://huggingface.co/learn/training-agents-course/unit0/introduction",
+    "https://huggingface.co/learn"
+   ],
+   "prerequisites": "Python and command line familiarity; ML basics.",
+   "cost_note": "Reading and quizzes are free; running training jobs costs credits. The provider estimates about $6.50 in jobs for the fundamentals certificate; check current prices.",
+   "certificate_note": "Fundamentals and final certificates require training and evaluating a model; compute charges apply.",
+   "resource_type": "Course"
+  },
+  {
+   "id": "hf-robotics",
+   "name": "Hugging Face Robotics Course",
+   "platform": "hf",
+   "topic": "robotics",
+   "cost": "free",
+   "hours": "self-paced",
+   "core": false,
+   "cert": false,
+   "url": "https://huggingface.co/learn/robotics-course/unit0/1",
+   "why": "Learn robot learning foundations and practical workflows using LeRobot, datasets, policies and simulated or physical robots.",
+   "phase": 0,
+   "level": "beginner",
+   "tracks": [
+    "mle",
+    "res",
+    "sys"
+   ],
+   "verified_on": "2026-12-23",
+   "sources": [
+    "https://huggingface.co/learn/robotics-course/unit0/1",
+    "https://huggingface.co/learn"
+   ],
+   "prerequisites": "Basic Python; elementary mathematics helpful.",
+   "cost_note": "Free learning materials; hardware is optional for relevant activities and may cost extra.",
+   "certificate_note": "No certificate confirmed on the official introduction.",
+   "resource_type": "Course"
+  },
+  {
+   "id": "hf-games",
+   "name": "Hugging Face ML for Games Course",
+   "platform": "hf",
+   "topic": "ml",
+   "cost": "free",
+   "hours": "self-paced",
+   "core": false,
+   "cert": false,
+   "url": "https://huggingface.co/learn/ml-games-course/unit0/introduction",
+   "why": "Discover ways to integrate models and AI tools into video games and their development pipelines.",
+   "phase": 0,
+   "level": "unspecified",
+   "tracks": [
+    "prod",
+    "mle"
+   ],
+   "verified_on": "2026-12-23",
+   "sources": [
+    "https://huggingface.co/learn/ml-games-course/unit0/introduction",
+    "https://huggingface.co/learn"
+   ],
+   "prerequisites": "See individual units for software prerequisites.",
+   "cost_note": "Free course reading; optional external tools, model hosting or compute may cost extra.",
+   "certificate_note": "No certificate of completion; the provider says the course is self-paced and will not receive future units.",
+   "resource_type": "Course"
+  },
+  {
+   "id": "hf-3d",
+   "name": "Hugging Face ML for 3D Course",
+   "platform": "hf",
+   "topic": "3d",
+   "cost": "free",
+   "hours": "self-paced",
+   "core": false,
+   "cert": false,
+   "url": "https://huggingface.co/learn/ml-for-3d-course/unit0/introduction",
+   "why": "Explore machine learning approaches for 3D data and the Hugging Face open-source ecosystem.",
+   "phase": 0,
+   "level": "unspecified",
+   "tracks": [
+    "mle",
+    "res",
+    "prod"
+   ],
+   "verified_on": "2026-12-23",
+   "sources": [
+    "https://huggingface.co/learn/ml-for-3d-course/unit0/introduction",
+    "https://huggingface.co/learn"
+   ],
+   "prerequisites": "See individual units; no formal level stated on the introduction.",
+   "cost_note": "Free course reading; optional external tools, model hosting or compute may cost extra.",
+   "certificate_note": "No completion certificate confirmed on the official introduction.",
+   "resource_type": "Course"
   }
  ],
  "catalogs": {
