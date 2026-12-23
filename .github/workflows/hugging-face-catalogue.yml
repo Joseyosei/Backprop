@@ -1,0 +1,21 @@
+name: Check Hugging Face catalogue
+on:
+  pull_request:
+  push:
+    branches: [feature/hugging-face-catalogue]
+permissions:
+  contents: read
+jobs:
+  catalogue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: python3 verify.py
+      - run: python3 -m unittest discover -s tests -p 'test_datacamp.py'

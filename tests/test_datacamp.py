@@ -19,7 +19,7 @@ class CatalogueImportTests(unittest.TestCase):
         courses = [c for c in self.data['courses'] if c.get('catalog') == 'datacamp']
         self.assertEqual(len(courses), 795)
         self.assertEqual(len({c['url'] for c in courses}), 795)
-        self.assertEqual(len(self.data['courses']), 992)
+        self.assertEqual(len(self.data['courses']), 997)
         self.assertEqual(sum(c['level'] == 'unspecified' for c in courses), 2)
 
     def test_existing_ids_and_paths_preserved(self):

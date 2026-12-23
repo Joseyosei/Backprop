@@ -106,6 +106,16 @@ async function load(file,search='',storage=new Map()){
     const empty=await load(file,'?track=mobile&catalog=datacamp');
     assert.equal(empty.run('visible().length'),0);
     assert.equal(empty.element('pbar').style.width,'0%');
+    const hf=await load(file,'?provider=hf');
+    assert.equal(hf.run('visible().length'),17);
+    for(const id of ['hf-context','hf-training-agents','hf-robotics','hf-games','hf-3d']){
+      assert.ok(hf.element('list').innerHTML.includes('data-id="'+id+'"'),id+' present in provider filter');
+      const course=data.courses.find(c=>c.id===id);
+      assert.ok(course.sources.includes(course.url)&&course.url.startsWith('https://huggingface.co/learn/'));
+      assert.ok(course.cost_note&&course.certificate_note&&course.prerequisites);
+    }
+    assert.match(hf.element('list').innerHTML,/credits/);
+    assert.match(hf.element('list').innerHTML,/No certificate of completion/);
     const security=await load(file,'?track=cybersecurity');
     assert.match(security.element('list').innerHTML,/Digital badge/);
     assert.match(security.element('list').innerHTML,/CS50 completion certificate/);
